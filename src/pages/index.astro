@@ -1,0 +1,166 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import SponsorStrip from '../components/SponsorStrip.astro';
+import heroImg from '../assets/projects/volume-knob/desk.jpg';
+import closeImg from '../assets/projects/clawclick/desk.jpg';
+import { href, issueUrl, sponsors, site } from '../lib/site';
+
+const all = await getCollection('projects');
+const shipped = all
+  .filter((p) => p.data.status === 'shipped')
+  .sort((a, b) => Number(b.data.featured) - Number(a.data.featured) || +b.data.publishedDate - +a.data.publishedDate);
+// Photographed projects lead the grid.
+const photo = (p: (typeof all)[number]) => (p.data.cover.format === 'svg' ? 0 : 1);
+const featured = [...shipped].sort((a, b) => photo(b) - photo(a)).slice(0, 5);
+const count = shipped.length;
+const words = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+const countWord = words[count] ?? String(count);
+---
+<Base>
+  <section class="hero" data-enter aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="hero__frame">
+        <Image
+          src={heroImg}
+          alt="A USB volume knob plugged into a laptop on a wooden desk"
+          widths={[640, 960, 1280, 1672]}
+          sizes="(max-width: 1440px) 100vw, 1280px"
+          loading="eager"
+          fetchpriority="high"
+        />
+        <div class="hero__box on-inv">
+          <p class="eyebrow">Open-source hardware · {site.city}</p>
+          <h1 id="hero-title" class="h1">Open hardware, funded for Indian students</h1>
+          <p class="lead">
+            Send us a hardware idea. We pay for the components, review the build and publish it openly under your name.{' '}
+            {countWord[0].toUpperCase() + countWord.slice(1)} projects shipped so far.
+          </p>
+          <div class="btns">
+            <a class="btn" href={href('/submit/')}>Submit a project <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn--ghost" href={href('/projects/')}>See the projects</a>
+          </div>
+        </div>
+      </div>
+      <SponsorStrip />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="shipped-title" style="padding-top: clamp(72px, 8vw, 112px)">
+    <div class="wrap">
+      <div class="head head--row">
+        <div style="display:grid; gap:16px; max-width: 640px">
+                    <h2 id="shipped-title">Built, tested and published</h2>
+          <p class="lead">Every project has its schematics, firmware and parts list in the open, with the parts priced in rupees.</p>
+        </div>
+        <a class="link link--accent" href={href('/projects/')}>See all {all.length} projects <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+      <div class="grid grid--feature">
+        {featured.map((p, i) => <ProjectCard project={p} large={i < 2} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--surface" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="head">
+                <h2 id="how-title">From idea to published hardware in three steps</h2>
+      </div>
+      <ol class="steps">
+        <li class="step">
+          <span class="step__n">01</span>
+          <h3>Submit your idea</h3>
+          <p>Fill in a short public form on GitHub: the problem, how you would build it, and the parts you need with rough prices.</p>
+          <a class="link link--accent" href={issueUrl('project-submission.yml')}>Open the form <span class="arrow" aria-hidden="true">→</span></a>
+        </li>
+        <li class="step">
+          <span class="step__n">02</span>
+          <h3>Get components funded</h3>
+          <p>If it fits, we pay for the parts on your list. You build it, commit as you go and ask for help in the open.</p>
+        </li>
+        <li class="step">
+          <span class="step__n">03</span>
+          <h3>Get reviewed and published</h3>
+          <p>We review the finished build. Good ones get a page here with your name, your college and a link to your repo.</p>
+        </li>
+      </ol>
+      <div class="loop" aria-label="How money flows through Yantra Commons">
+        <ol class="loop__track">
+          <li class="loop__node"><span class="loop__dot">1</span>Idea</li>
+          <li class="loop__node"><span class="loop__dot">2</span>Parts funded</li>
+          <li class="loop__node"><span class="loop__dot">3</span>Build</li>
+          <li class="loop__node"><span class="loop__dot">4</span>Review</li>
+          <li class="loop__node"><span class="loop__dot">5</span>Published</li>
+          <li class="loop__node"><span class="loop__dot">₹</span>Sold</li>
+        </ol>
+        <span class="loop__pulse" aria-hidden="true"></span>
+        <p class="loop__note">Published projects can be sold as products. The money pays for the next round of student builds.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="why-title">
+    <div class="wrap split">
+      <div class="split__text">
+                <h2 id="why-title">A portfolio of hardware that works</h2>
+        <p class="lead">A published project is proof you can take a board from idea to a working build. That reads better on a resume than a course certificate.</p>
+        <ul class="ticks">
+          <li>A project page with your name, college and GitHub</li>
+          <li>Code review and build feedback from people who ship hardware</li>
+          <li>Your design sold as a product, with credit</li>
+        </ul>
+        <div class="btns" style="margin-top: 8px">
+          <a class="btn btn--ghost" href={href('/submit/')}>Read the submission guide</a>
+        </div>
+      </div>
+      <div class="split__media">
+        <Image
+          src={import('../assets/projects/volume-knob/parts.jpg')}
+          alt="The parts for the volume knob laid out before assembly: a Digispark board, a rotary encoder and jumper wires"
+          widths={[480, 720, 960]}
+          sizes="(max-width: 900px) 100vw, 620px"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--inv" aria-labelledby="sponsors-title">
+    <div class="wrap">
+      <div class="head head--row">
+        <div style="display:grid; gap:16px; max-width: 640px">
+                    <h2 id="sponsors-title">The companies paying for the parts</h2>
+          <p class="lead">Sponsors fund components, fabrication and the tools we publish with.</p>
+        </div>
+        <a class="btn" href={href('/support/')}>Become a sponsor <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+      <ul class="sponsors">
+        {sponsors.map((s) => (
+          <li class="sponsor">
+            <h3 class="sponsor__name">
+              <a href={s.url} rel="noopener">{s.logo ? <img src={href(s.logo)} alt={s.name} /> : s.name}</a>
+            </h3>
+            <p>{s.role}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="close-title">
+    <div class="wrap">
+      <div class="close">
+        <Image src={closeImg} alt="The ClawClick macro pad on a desk in front of a laptop" widths={[640, 960, 1280]} sizes="(max-width: 1440px) 100vw, 1280px" />
+        <div class="close__in">
+          <h2 id="close-title">Have a hardware idea? We will fund the parts.</h2>
+          <p class="lead">Open to students in India. Tell us what you want to build and what it needs.</p>
+          <div class="btns">
+            <a class="btn" href={href('/submit/')}>Submit a project <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn--ghost" style="--btn-ink: #e3e2da" href={href('/support/')}>Support us</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,126 @@
+---
+import '@fontsource-variable/mona-sans/standard.css';
+import '@fontsource-variable/geist-mono/wght.css';
+import '../styles/global.css';
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.jpeg';
+import { site, nav, href, issueUrl } from '../lib/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+}
+const { title, description = site.description, image } = Astro.props;
+const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · Open-source hardware from Bengaluru`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL(image ?? href('/og.jpg'), Astro.site);
+const path = Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ''), '') || '/';
+const isCurrent = (h: string) => path === h || (h !== '/' && path.startsWith(h));
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang="en-IN" data-type="product">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href={href('/favicon.svg')} type="image/svg+xml" />
+    <meta name="theme-color" content="#161c1a" />
+    <meta name="page-type" content="product" />
+    <meta name="site-kind" content="tech" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="sitemap" href={href('/sitemap-index.xml')} />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="nav">
+      <div class="wrap nav__in">
+        <a class="brand" href={href('/')}>
+          <Image src={logo} alt="" width={64} height={64} loading="eager" />
+          <span>{site.name}</span>
+        </a>
+        <nav aria-label="Main">
+          <ul class="nav__links">
+            {nav.map((n) => (
+              <li><a href={href(n.href)} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a></li>
+            ))}
+          </ul>
+        </nav>
+        <div class="nav__end">
+          <a class="nav__ext" href={site.docsUrl}>Docs</a>
+          <a class="nav__ext" href={site.githubOrg}>GitHub</a>
+          <a class="btn btn--sm" href={href('/submit/')}>Submit a project</a>
+          <details class="nav__menu">
+            <summary aria-label="Menu"><span class="bars" aria-hidden="true"></span></summary>
+            <nav class="nav__sheet" aria-label="Mobile">
+              <a href={href('/')}>Home</a>
+              {nav.map((n) => <a href={href(n.href)}>{n.label}</a>)}
+              <a href={site.docsUrl}>Docs</a>
+              <a href={site.githubOrg}>GitHub</a>
+              <a class="btn" href={href('/submit/')}>Submit a project</a>
+            </nav>
+          </details>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="footer">
+      <div class="wrap">
+        <div class="footer__grid">
+          <div class="footer__about">
+            <a class="brand" href={href('/')}>
+              <Image src={logo} alt="" width={64} height={64} />
+              <span style="color: var(--ink)">{site.name}</span>
+            </a>
+            <p>An open-source hardware project from {site.city}. We fund components for students, review their builds and publish the good ones openly.</p>
+          </div>
+          <div>
+            <h2>Projects</h2>
+            <ul>
+              <li><a class="link" href={href('/projects/')}>All projects</a></li>
+              <li><a class="link" href={href('/buy/')}>Buy a build</a></li>
+              <li><a class="link" href={site.docsUrl}>Build guides</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Take part</h2>
+            <ul>
+              <li><a class="link" href={href('/submit/')}>Submit a project</a></li>
+              <li><a class="link" href={issueUrl('build-review.yml')}>Request a review</a></li>
+              <li><a class="link" href={href('/support/')}>Sponsor or donate</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Yantra Commons</h2>
+            <ul>
+              <li><a class="link" href={href('/about/')}>About</a></li>
+              <li><a class="link" href={site.githubOrg}>GitHub</a></li>
+              <li><a class="link" href={`${site.githubOrg}/yc-website`}>Edit this site</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer__legal">
+          <p>© {year} Yantra Commons, {site.city}</p>
+          <p>
+            Code under <a href="https://opensource.org/license/mit">MIT</a>. Content under{' '}
+            <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.{' '}Each project carries its own hardware and firmware licence.
+          </p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

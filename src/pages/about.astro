@@ -1,0 +1,59 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import img from '../assets/projects/volume-knob/side.jpg';
+import { site, href } from '../lib/site';
+const shipped = (await getCollection('projects')).filter((p) => p.data.status === 'shipped').length;
+---
+<Base title="About" description="Yantra Commons is an open-source hardware project from Bengaluru, started by Venky.">
+  <header class="page-head">
+    <div class="wrap" data-enter-simple>
+      <p class="eyebrow">About</p>
+      <h1 class="h1">An open-source hardware project from Bengaluru</h1>
+      <p class="lead">Yantra Commons builds repairable hardware that can be made locally, as open alternatives to imported gadgets and as tools for makers. Everything is published openly.</p>
+    </div>
+  </header>
+
+  <section class="section" style="padding-top: 0" aria-labelledby="mission-title">
+    <div class="wrap split">
+      <div class="split__text">
+        <h2 id="mission-title">Why we fund student hardware</h2>
+        <p class="lead">Plenty of students in India have a good hardware idea and no budget for the parts. A few hundred rupees of components is often all that stands between an idea and a working build.</p>
+        <p class="muted">So we pay for the parts, review the result, and publish the good builds here with the maker's name on them. A published project is a real portfolio piece. When a project can be sold, the money funds the next round.</p>
+      </div>
+      <div class="split__media">
+        <Image src={img} alt="Side view of the volume knob: the knob, the encoder and the Digispark board stacked together" widths={[480, 720, 1080]} sizes="(max-width: 900px) 100vw, 620px" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--surface" aria-labelledby="facts-title">
+    <div class="wrap cols">
+      <div class="cols__a">
+        <h2 id="facts-title">How Yantra Commons runs</h2>
+      </div>
+      <ul class="rows cols__b">
+        <li><span class="rows__n">01</span><div><h3>A project, not a company</h3><p>Started in {site.city} by Venky. It is run in the open on GitHub, and anyone can contribute.</p></div></li>
+        <li><span class="rows__n">02</span><div><h3>{shipped} projects shipped</h3><p>From a Rust serial-port tool on crates.io to a Lightning payment soundbox built with Bitshala.</p></div></li>
+        <li><span class="rows__n">03</span><div><h3>Open licences throughout</h3><p>Each project states its hardware and firmware licence. This site's code is MIT and its content CC BY-SA 4.0.</p></div></li>
+        <li><span class="rows__n">04</span><div><h3>Docs on Mintlify, code on GitHub</h3><p>Build guides live in <a class="link link--accent" href={site.docsUrl}>our docs</a>; every repo is in <a class="link link--accent" href={site.githubOrg}>the GitHub org</a>.</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="join-title">
+    <div class="wrap">
+      <div class="head head--row">
+        <div style="display:grid; gap:16px; max-width: 640px">
+          <h2 id="join-title">Build something with us</h2>
+          <p class="lead">Submit an idea, review a build, or help fund the next round of parts.</p>
+        </div>
+        <div class="btns">
+          <a class="btn" href={href('/submit/')}>Submit a project <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost" href={href('/support/')}>Support us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

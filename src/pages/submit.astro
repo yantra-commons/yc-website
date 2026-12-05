@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import { issueUrl, mailto, site } from '../lib/site';
+const mail = mailto(
+  'Project submission',
+  'Name:\nCollege:\nGitHub:\n\nWhat do you want to build?\n\nWhat problem does it solve?\n\nHow will it work?\n\nParts you need, with rough prices in rupees:\n',
+);
+---
+<Base title="Submit a project" description="Students in India: send us a hardware idea and ask us to fund the components. Submissions are public GitHub issues.">
+  <header class="page-head">
+    <div class="wrap" data-enter-simple>
+      <p class="eyebrow">Submit a project</p>
+      <h1 class="h1">Get the parts for your hardware idea funded</h1>
+      <p class="lead">Open to students in India. Submissions are public GitHub issues, so anyone can see what was asked for and what we decided.</p>
+      <div class="btns">
+        <a class="btn" href={issueUrl('project-submission.yml')}>Open the submission form <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn--ghost" href={`https://github.com/${site.submitRepo}/issues?q=label%3Asubmission`}>See past submissions</a>
+      </div>
+      {mail && <p class="form__alt">No GitHub account? <a class="link link--accent" href={mail}>Email your idea instead</a>.</p>}
+    </div>
+  </header>
+
+  <section class="section section--surface" aria-labelledby="process-title">
+    <div class="wrap cols">
+      <div class="cols__a">
+        <p class="eyebrow">The process</p>
+        <h2 id="process-title">What happens after you submit</h2>
+        <p class="lead">Each submission gets a label as it moves along, so you can follow it on GitHub.</p>
+      </div>
+      <ol class="rows cols__b">
+        <li><span class="rows__n">01</span><div><h3>We read it and ask questions</h3><p>On the issue, in public. Labelled <code class="mono">submission</code>.</p></div></li>
+        <li><span class="rows__n">02</span><div><h3>We fund the parts list</h3><p>If the idea fits and the list is realistic, we buy the components or reimburse you. Labelled <code class="mono">funded</code>.</p></div></li>
+        <li><span class="rows__n">03</span><div><h3>You build it in the open</h3><p>Keep the code, schematics and notes in a public repo. Ask for help on the issue when you are stuck.</p></div></li>
+        <li><span class="rows__n">04</span><div><h3>We review the finished build</h3><p>Open a build review request. We check that it works and that someone else could build it from your repo.</p></div></li>
+        <li><span class="rows__n">05</span><div><h3>It goes on this site</h3><p>A project page with your name, college and repo. If it can be sold, sales fund the next round.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="good-title">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">What we look for</p>
+        <h2 id="good-title">Ideas that get funded</h2>
+      </div>
+      <div class="callouts">
+        <div class="panel">
+          <h3 class="h3">Repairable and local</h3>
+          <p>Parts you can buy in India, a design someone can fix with a soldering iron, and an enclosure that can be printed or cut locally.</p>
+        </div>
+        <div class="panel">
+          <h3 class="h3">Open from day one</h3>
+          <p>Code under an open licence, hardware files in the repo and a parts list with prices. Nothing hidden behind a cloud account.</p>
+        </div>
+        <div class="panel">
+          <h3 class="h3">Small enough to finish</h3>
+          <p>A tool, an input device, an affordable alternative to an imported gadget. Something you can show working within a semester.</p>
+        </div>
+      </div>
+      <div class="notice" style="margin-top: var(--gap)">
+        Already built something? <a class="link link--accent" href={issueUrl('build-review.yml')}>Request a build review</a> and we will look at publishing it.
+        For licences and repo layout, read <a class="link link--accent" href={`${site.docsUrl}contributing/submitting-a-project`}>the submission guide in our docs</a>.
+      </div>
+    </div>
+  </section>
+</Base>

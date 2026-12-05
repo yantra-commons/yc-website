@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Buy a build or sponsor the project
+    url: https://yantra-commons.github.io/yc-website/support/
+    about: Enquiries with private details go through the forms on the website, not public issues.
+  - name: Build guides
+    url: https://yantro.mintlify.app/
+    about: Documentation for every published project.

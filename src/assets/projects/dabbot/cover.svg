@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
+  <rect width="1600" height="1000" fill="#1f2725"/>
+  <g fill="none" stroke="#3d4a46" stroke-width="1"><path d="M0 250H1600M0 500H1600M0 750H1600M400 0V1000M800 0V1000M1200 0V1000"/></g>
+  <g font-family="Consolas, 'SFMono-Regular', Menlo, monospace" fill="#e3e2da">
+    <rect x="130" y="400" width="250" height="200" rx="16" fill="#111614" stroke="#9fc7b8" stroke-width="3"/>
+    <text x="255" y="490" font-size="34" text-anchor="middle">Android</text>
+    <text x="255" y="535" font-size="26" fill="#8e948d" text-anchor="middle">app</text>
+    <rect x="560" y="400" width="250" height="200" rx="16" fill="#111614" stroke="#9fc7b8" stroke-width="3"/>
+    <text x="685" y="490" font-size="34" text-anchor="middle">ESP32</text>
+    <text x="685" y="535" font-size="26" fill="#8e948d" text-anchor="middle">GPIO 18</text>
+    <rect x="990" y="400" width="250" height="200" rx="16" fill="#111614" stroke="#9fc7b8" stroke-width="3"/>
+    <text x="1115" y="490" font-size="34" text-anchor="middle">SG90</text>
+    <text x="1115" y="535" font-size="26" fill="#8e948d" text-anchor="middle">servo</text>
+    <rect x="1350" y="440" width="120" height="120" rx="16" fill="#9fc7b8"/>
+    <text x="1410" y="512" font-size="26" fill="#161c1a" text-anchor="middle">switch</text>
+    <text x="470" y="470" font-size="24" fill="#9fc7b8" text-anchor="middle">Bluetooth</text>
+    <text x="900" y="470" font-size="24" fill="#9fc7b8" text-anchor="middle">PWM</text>
+    <text x="1295" y="470" font-size="24" fill="#9fc7b8" text-anchor="middle">press</text>
+  </g>
+  <g stroke="#9fc7b8" stroke-width="3" fill="none"><path d="M380 500H560M810 500H990M1240 500H1350"/></g>
+  <g fill="#9fc7b8"><path d="M548 490l14 10-14 10zM978 490l14 10-14 10zM1338 490l14 10-14 10z"/></g>
+  <text x="130" y="200" font-family="Consolas, 'SFMono-Regular', Menlo, monospace" font-size="28" fill="#8e948d">DabBot · local Bluetooth, no cloud</text>
+</svg>

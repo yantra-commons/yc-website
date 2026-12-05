@@ -1,0 +1,6 @@
+---
+import { statusLabel } from '../lib/site';
+interface Props { status: keyof typeof statusLabel }
+const { status } = Astro.props;
+---
+<span class={`badge badge--${status}`}>{statusLabel[status]}</span>

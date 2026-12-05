@@ -1,0 +1,63 @@
+name: Request a build review
+description: Your build works. Ask for a review so it can be published on Yantra Commons.
+title: "[Review] "
+labels: ["review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        We check that the build works and that someone else could build it from your repo. Good builds get a project page on the site.
+  - type: input
+    id: submission
+    attributes:
+      label: Original submission
+      description: Link to your submission issue, if there was one.
+  - type: input
+    id: repo
+    attributes:
+      label: Repository
+      description: Public repo with firmware, hardware files and a README.
+    validations:
+      required: true
+  - type: input
+    id: maker
+    attributes:
+      label: Your name, college and GitHub username
+    validations:
+      required: true
+  - type: textarea
+    id: demo
+    attributes:
+      label: Photos or video of it working
+      description: Drag images in here, or link to a video.
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What went wrong along the way
+      description: The bugs and dead ends. This goes in the writeup and helps the next person.
+  - type: dropdown
+    id: licence
+    attributes:
+      label: Licences
+      description: Which licences are in the repo?
+      multiple: true
+      options:
+        - MIT
+        - Apache 2.0
+        - GPL
+        - CERN-OHL
+        - CC BY-SA 4.0
+        - Not decided yet
+    validations:
+      required: true
+  - type: checkboxes
+    id: ready
+    attributes:
+      label: Checklist
+      options:
+        - label: The README explains how to build and flash it.
+          required: true
+        - label: The parts list has quantities and approximate prices in rupees.
+          required: true

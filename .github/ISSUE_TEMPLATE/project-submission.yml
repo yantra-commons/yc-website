@@ -1,0 +1,87 @@
+name: Submit a project idea
+description: Students in India, ask Yantra Commons to fund the components for your hardware idea.
+title: "[Submission] "
+labels: ["submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for sending an idea. This issue is **public**, so do not put your phone number, address or anything private here. We will ask for shipping details privately if your idea is funded.
+
+        What happens next: we read it and ask questions here (`submission`), fund the parts if it fits (`funded`), you build it in a public repo, then request a build review.
+  - type: input
+    id: name
+    attributes:
+      label: Your name
+    validations:
+      required: true
+  - type: input
+    id: college
+    attributes:
+      label: College and year
+      description: For example, "RV College of Engineering, 3rd year ECE".
+    validations:
+      required: true
+  - type: input
+    id: project
+    attributes:
+      label: Project name
+      description: A working title is fine.
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What does this solve, and for whom? Is there an existing product it replaces?
+    validations:
+      required: true
+  - type: textarea
+    id: how
+    attributes:
+      label: How it will work
+      description: The main parts, how they connect, and what the firmware or software does. A rough block diagram or sketch helps.
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - Input device
+        - Tooling
+        - Payments
+        - Actuator
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: bom
+    attributes:
+      label: Parts you need funded
+      description: One part per line with quantity and approximate price in rupees, plus a link if you have one.
+      placeholder: |
+        ESP32 DevKit, 1, ₹400, https://...
+        SG90 servo, 2, ₹120
+        Total: ₹640
+    validations:
+      required: true
+  - type: textarea
+    id: experience
+    attributes:
+      label: What you have built before
+      description: Links to repos, videos or photos. First projects are welcome too; say so.
+  - type: input
+    id: github
+    attributes:
+      label: Repo for the build
+      description: Leave empty if you have not created one yet.
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Before you submit
+      options:
+        - label: I will publish the code, schematics and parts list under an open licence.
+          required: true
+        - label: I am a student in India.
+          required: true
