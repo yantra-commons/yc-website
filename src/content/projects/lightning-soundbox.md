@@ -27,7 +27,6 @@ bom:
   - { part: Momentary 6x6 mm buttons, qty: 3, costINR: 10 }
   - { part: "Passives: resistors, 100 uF capacitor, LED", qty: 1, costINR: 40 }
 buildable: true
-forSale: false
 publishedDate: 2026-10-15
 featured: true
 sponsor: Bitshala

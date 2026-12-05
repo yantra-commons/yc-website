@@ -22,7 +22,6 @@ bom:
   - { part: Jumper wires, qty: 4, costINR: 5 }
   - { part: 3D-printed case (STL in repo), qty: 1, costINR: 100 }
 buildable: true
-forSale: true
 publishedDate: 2026-02-16
 featured: true
 tags: [esp32, macro-pad, ai-agents, 3d-printed]

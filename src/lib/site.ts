@@ -4,7 +4,7 @@ import path from 'node:path';
 export const site = {
   name: 'Yantra Commons',
   description:
-    'Yantra Commons is an open-source hardware lab. We design small devices, publish every schematic, firmware file and parts list, and sell the finished units.',
+    'Yantra Commons is an open-source hardware lab. We design small devices and publish every schematic, firmware file, parts list and case file.',
   docsUrl: 'https://yantro.mintlify.app/',
   githubOrg: 'https://github.com/yantra-commons',
   formEndpoint: (import.meta.env.PUBLIC_FORM_ENDPOINT as string | undefined)?.trim() || '',
@@ -25,9 +25,8 @@ export const href = (p = '/') => {
 
 export const nav = [
   { label: 'Devices', href: '/projects/' },
-  { label: 'Order', href: '/buy/' },
-  { label: 'Sponsor', href: '/sponsor/' },
   { label: 'About', href: '/about/' },
+  { label: 'Sponsor', href: '/sponsor/' },
 ];
 
 export type Sponsor = { name: string; slug: string; url: string; role: string; logo?: string; shape: 'wide' | 'round' };

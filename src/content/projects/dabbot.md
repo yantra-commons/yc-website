@@ -21,7 +21,6 @@ bom:
   - { part: Micro-USB cable, qty: 1, costINR: 120 }
   - { part: "3D-printed box, bracket, gear and pusher (STL in repo)", qty: 1, costINR: 150 }
 buildable: true
-forSale: true
 publishedDate: 2026-01-29
 tags: [esp32, servo, bluetooth, android, smart-home]
 ---

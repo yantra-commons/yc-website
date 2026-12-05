@@ -1,15 +1,17 @@
 ---
 import { Image } from 'astro:assets';
-import { getCollection } from 'astro:content';
+import { getCollection, getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Sponsors from '../components/Sponsors.astro';
+import StatusBadge from '../components/StatusBadge.astro';
+import Icon from '../components/Icon.astro';
 import { site, href, categoryLabel, bomTotal, inr } from '../lib/site';
-import soundbox from '../assets/projects/lightning-soundbox/counter.jpg';
-import clawclick from '../assets/projects/clawclick/desk.jpg';
-import knob from '../assets/projects/volume-knob/cover.jpg';
-import parts from '../assets/projects/volume-knob/parts.jpg';
+import knob from '../assets/projects/volume-knob/desk.jpg';
 import wiring from '../assets/projects/volume-knob/wiring.jpg';
-import side from '../assets/projects/volume-knob/side.jpg';
+import parts from '../assets/projects/volume-knob/parts.jpg';
+import knobSide from '../assets/projects/volume-knob/side.jpg';
+import clawclick from '../assets/projects/clawclick/desk.jpg';
+import soundbox from '../assets/projects/lightning-soundbox/counter.jpg';
 
 const projects = (await getCollection('projects')).sort(
   (a, b) => Number(b.data.featured) - Number(a.data.featured) || +b.data.publishedDate - +a.data.publishedDate,
@@ -17,118 +19,138 @@ const projects = (await getCollection('projects')).sort(
 const n = projects.length;
 const words = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
 const count = words[n] ?? String(n);
+const vk = (await getEntry('projects', 'volume-knob'))!;
 ---
 <Base flush>
-  <section class="hero" data-enter aria-labelledby="hero-title">
+  <section class="hero grid-paper" data-enter aria-labelledby="hero-title">
     <div class="wrap">
       <div class="hero-text hero__grid">
-      <div class="hero__text">
-        <p class="label label--accent">Open-source hardware lab</p>
-        <h1 id="hero-title">Hardware you can buy, build or take apart</h1>
-        <p class="lead">Yantra Commons designs small devices and publishes all of it: the code, the parts list and the files to make one. Order a finished unit, or build your own.</p>
-        <div class="btns">
-          <a class="btn" href={href('/projects/')}>See the devices <span class="arrow" aria-hidden="true">→</span></a>
-          <a class="btn btn--ghost" href={href('/buy/')}>Order a unit</a>
+        <div class="hero__text">
+          <p class="label label--accent">Open-source hardware lab</p>
+          <h1 id="hero-title">Hardware you can build, fix and take apart</h1>
+          <p class="lead">Yantra Commons designs small devices and publishes all of it: schematics, firmware, parts lists and case files, under open licences.</p>
+          <div class="btns">
+            <a class="btn" href={href('/projects/')}>Browse the devices <Icon name="arrow" /></a>
+            <a class="btn btn--ghost" href={site.githubOrg}><Icon name="github" /> Open GitHub</a>
+          </div>
+          <p class="label hero__fact">Every file for every device is on GitHub</p>
         </div>
-        <p class="label hero__fact">{n} devices published, every file on GitHub</p>
-      </div>
-      <div class="hero__art">
-        <a class="tile tile--tall" href={href('/projects/lightning-soundbox/')}>
-          <Image src={soundbox} alt="The Lightning Soundbox, a white printed case with a screen and a speaker grille, on a counter" widths={[387]} sizes="(max-width: 1023px) 45vw, 330px" loading="eager" fetchpriority="high" style="object-position: 50% 62%" />
-          <span class="tile__name">Lightning Soundbox <span aria-hidden="true">→</span></span>
-        </a>
-        <div class="hero__stack">
-        <a class="tile" href={href('/projects/clawclick/')}>
-          <Image src={clawclick} alt="The ClawClick macro pad, a grey box with three keys, in front of a laptop" widths={[480, 720, 960]} sizes="(max-width: 1023px) 90vw, 700px" loading="eager" style="object-position: 30% 75%" />
-          <span class="tile__name">ClawClick <span aria-hidden="true">→</span></span>
-        </a>
-        <a class="tile" href={href('/projects/volume-knob/')}>
-          <Image src={knob} alt="The volume knob, an aluminium knob on a rotary encoder soldered to a USB board" widths={[480, 720, 960]} sizes="(max-width: 1023px) 55vw, 460px" loading="eager" />
-          <span class="tile__name">Volume knob <span aria-hidden="true">→</span></span>
-        </a>
+        <div class="hero__art">
+          <a class="frame frame--hero" href={href('/projects/volume-knob/')}>
+            <Image src={knob} alt="The volume knob, a knurled grey and black cylinder, plugged into a laptop by a short USB cable on a wooden desk" widths={[771]} sizes="(max-width: 1023px) 100vw, 740px" loading="eager" fetchpriority="high" />
+            <dl class="tblock">
+              <div class="tblock__name"><dt>Device</dt><dd>{vk.data.title}</dd></div>
+              <div><dt>Chip</dt><dd>ATtiny85</dd></div>
+              <div><dt>Interface</dt><dd>USB HID</dd></div>
+              <div><dt>Parts</dt><dd>{inr(bomTotal(vk.data.bom))}</dd></div>
+            </dl>
+          </a>
+          <div class="hero__minis">
+            <a class="frame frame--mini" href={href('/projects/lightning-soundbox/')}>
+              <Image src={soundbox} alt="The Lightning Soundbox, a white printed case with a screen and a speaker grille" widths={[387]} sizes="360px" loading="eager" style="object-position: 50% 58%" />
+              <span class="tag">Lightning Soundbox</span>
+            </a>
+            <a class="frame frame--mini" href={href('/projects/clawclick/')}>
+              <Image src={clawclick} alt="The ClawClick macro pad, a grey box with three keys, in front of a laptop" widths={[480, 720]} sizes="360px" loading="eager" style="object-position: 40% 78%" />
+              <span class="tag">ClawClick</span>
+            </a>
+          </div>
         </div>
-      </div>
       </div>
     </div>
   </section>
 
-  <section class="section section--screen" style="--hm: 2" aria-labelledby="devices-title">
+  <section class="section section--screen" aria-labelledby="devices-title">
     <div class="wrap">
       <div class="head head--row">
         <div>
+          <p class="label">Index</p>
           <h2 id="devices-title">{count} open-source devices</h2>
-          <p class="lead">From a payment terminal that speaks to a command-line tool for serial ports. Each page has the source, the licence and the parts list.</p>
         </div>
-        <a class="btn btn--ghost" href={href('/projects/')}>Browse all devices</a>
+        <a class="btn btn--ghost" href={href('/projects/')}>See every device page <Icon name="arrow" /></a>
       </div>
-      <ol class="index">
+      <div class="sheet" role="table" aria-label="Devices">
+        <div class="sheet__row sheet__row--head" role="row">
+          <span role="columnheader"><span class="sr-only">Photo</span></span>
+          <span role="columnheader">Device</span>
+          <span role="columnheader">Type</span>
+          <span role="columnheader">Parts</span>
+          <span role="columnheader">Firmware</span>
+          <span role="columnheader">Status</span>
+        </div>
         {projects.map((p) => {
           const total = bomTotal(p.data.bom);
           return (
-            <li>
-              <a href={href(`/projects/${p.id}/`)}>
-                <span class="index__name">{p.data.title}</span>
-                <span class="index__tag">{p.data.tagline}</span>
-                <span class="index__cat">{categoryLabel[p.data.category]}</span>
-                <span class="index__cost">{total > 0 ? `Parts ${inr(total)}` : 'Software'}</span>
-                <span class="index__go" aria-hidden="true">→</span>
-              </a>
-            </li>
+            <a class="sheet__row" role="row" href={href(`/projects/${p.id}/`)}>
+              <span class="sheet__thumb" role="cell">
+                {p.data.cover ? <Image src={p.data.cover} alt="" widths={[160]} sizes="96px" /> : <span class="grid-paper" aria-hidden="true"></span>}
+              </span>
+              <span class="sheet__name" role="cell"><strong>{p.data.title}</strong><span>{p.data.tagline}</span></span>
+              <span class="sheet__mono" role="cell">{categoryLabel[p.data.category]}</span>
+              <span class="sheet__mono" role="cell">{total > 0 ? inr(total) : 'Software'}</span>
+              <span class="sheet__mono" role="cell">{p.data.license.firmware.replace(/\s*\(.*\)/, '')}</span>
+              <span role="cell"><StatusBadge status={p.data.status} /></span>
+            </a>
           );
         })}
-      </ol>
+      </div>
     </div>
   </section>
 
-  <section class="section section--surface section--screen" aria-labelledby="how-title">
+  <section class="section section--screen section--surface" aria-labelledby="how-title">
     <div class="wrap split">
       <div class="split__text">
+        <p class="label">Process</p>
         <h2 id="how-title">How a device gets made</h2>
-        <p class="lead">One device at a time, from the first sketch to finished units on a shelf.</p>
+        <p class="lead">One device at a time, from the first sketch to a build guide anyone can follow.</p>
         <ol class="rows">
-          <li><span class="rows__n">01</span><div><h3>Design the device</h3><p>A small, real problem, and a device for it: the circuit, the firmware and the case.</p></div></li>
-          <li><span class="rows__n">02</span><div><h3>Build the device</h3><p>Prototypes are built, broken and rebuilt on the bench until they work every time.</p></div></li>
-          <li><span class="rows__n">03</span><div><h3>Publish the device files</h3><p>Code, parts list, wiring and case files go on GitHub under an open licence, with a build guide.</p></div></li>
-          <li><span class="rows__n">04</span><div><h3>Sell finished devices</h3><p>Finished units for anyone who would rather not build one. Each sale pays for the parts of the next device.</p></div></li>
+          <li><span class="rows__n">01</span><div><h3>Design the device</h3><p>A small, real problem and a device for it: the circuit, the firmware and the case.</p></div></li>
+          <li><span class="rows__n">02</span><div><h3>Build the prototype</h3><p>Built, broken and rebuilt on the bench until it works every time, with every fault written down.</p></div></li>
+          <li><span class="rows__n">03</span><div><h3>Publish the device files</h3><p>Code, parts list, wiring and case files go on GitHub under an open licence, with a build guide in the docs.</p></div></li>
         </ol>
       </div>
-      <div class="split__media">
-        <Image src={side} alt="The finished volume knob from the side: knob, encoder and USB board stacked and soldered together" widths={[480, 720, 1080]} sizes="(max-width: 900px) 100vw, 740px" />
+      <div class="split__media frame frame--tall">
+        <Image src={wiring} alt="Wiring for the volume knob: labelled wires from the encoder module to the Digispark USB board" widths={[640, 960, 1280, 1540]} sizes="(max-width: 900px) 100vw, 740px" />
       </div>
     </div>
   </section>
 
   <section class="section section--screen" aria-labelledby="open-title">
-    <div class="wrap split">
-      <div class="split__text">
-        <h2 id="open-title">Every device ships with its source</h2>
-        <p class="lead">Nothing is held back for a paid version. If we made it, you can read it, change it and build it.</p>
-        <ul class="ticks">
-          <li>Firmware and app source code</li>
-          <li>A parts list with what each part costs</li>
-          <li>Wiring diagrams or circuit board files</li>
-          <li>Case files to 3D print, where the device has a case</li>
-          <li>A build guide in our docs</li>
-        </ul>
+    <div class="wrap">
+      <div class="head head--row">
+        <div>
+          <p class="label">Open by default</p>
+          <h2 id="open-title">What every device ships with</h2>
+        </div>
         <div class="btns">
-          <a class="btn" href={site.githubOrg}>Open the GitHub org <span class="arrow" aria-hidden="true">→</span></a>
-          <a class="btn btn--ghost" href={site.docsUrl}>Read the build guides</a>
+          <a class="btn" href={site.docsUrl}>Read the build guides <Icon name="arrow" /></a>
         </div>
       </div>
-      <div class="split__media">
-        <Image src={parts} alt="The volume knob's parts laid out: a Digispark USB board, a rotary encoder module and an aluminium knob" widths={[640, 960, 1280, 1600]} sizes="(max-width: 900px) 100vw, 620px" />
+      <div class="bench">
+        <div class="bench__photo frame">
+          <Image src={parts} alt="The volume knob's parts laid out: a Digispark USB board, a rotary encoder module and an aluminium knob" widths={[640, 960, 1280, 1600]} sizes="(max-width: 900px) 100vw, 740px" />
+        </div>
+        <dl class="spec">
+          <div><dt>Firmware</dt><dd>Source code for the chip, and for the phone or desktop app where there is one</dd></div>
+          <div><dt>Hardware</dt><dd>Wiring diagrams or circuit board files</dd></div>
+          <div><dt>Parts list</dt><dd>Every part, how many, and what each one costs</dd></div>
+          <div><dt>Case</dt><dd>Files to 3D print, where the device has a case</dd></div>
+          <div><dt>Docs</dt><dd>A step-by-step build guide, and what went wrong</dd></div>
+          <div><dt>Licence</dt><dd>An open licence on every repository</dd></div>
+        </dl>
       </div>
     </div>
   </section>
 
-  <section class="section section--screen" aria-labelledby="sponsors-title">
+  <section class="section section--screen section--inv" aria-labelledby="sponsors-title">
     <div class="wrap">
       <div class="head head--row">
         <div>
+          <p class="label">Sponsors</p>
           <h2 id="sponsors-title">Sponsors of the devices</h2>
-          <p class="lead">They cover fabrication, parts and tools, so the files can stay free for everyone.</p>
+          <p class="lead">They cover fabrication, parts and tools, so every file can stay free.</p>
         </div>
-        <a class="btn btn--ghost" href={href('/sponsor/')}>Become a sponsor</a>
+        <a class="btn btn--light" href={href('/sponsor/')}>Become a sponsor <Icon name="arrow" /></a>
       </div>
       <Sponsors roles />
     </div>
@@ -137,16 +159,16 @@ const count = words[n] ?? String(n);
   <div slot="close" class="close">
     <div class="close__head">
       <div>
-        <h2 id="close-title">Build one yourself, or let us build it</h2>
-        <p class="lead">Devices marked for sale can be ordered as finished, tested units. The files stay free either way.</p>
+        <h2 id="close-title">Build one on your own bench</h2>
+        <p class="lead">Pick a device, order the parts on its list and follow the guide. Questions go in the repository's issues.</p>
       </div>
       <div class="btns">
-        <a class="btn" href={href('/buy/')}>Order a unit <span class="arrow" aria-hidden="true">→</span></a>
-        <a class="btn btn--ghost" href={site.githubOrg}>Browse the source</a>
+        <a class="btn" href={href('/projects/')}>Pick a device <Icon name="arrow" /></a>
+        <a class="btn btn--ghost" href={site.docsUrl}>Read the build guides</a>
       </div>
     </div>
-    <a class="close__photo" href={href('/projects/volume-knob/')}>
-      <Image src={wiring} alt="Wiring for the volume knob: five labelled wires from the encoder module to the Digispark USB board" widths={[640, 960, 1280, 1540]} sizes="(max-width: 1360px) 92vw, 1280px" />
+    <a class="close__photo frame" href={href('/projects/volume-knob/')}>
+      <Image src={knobSide} alt="The volume knob's electronics from the side: knob, encoder and USB board stacked and soldered together" widths={[640, 1080]} sizes="(max-width: 1360px) 92vw, 1280px" />
     </a>
   </div>
 </Base>

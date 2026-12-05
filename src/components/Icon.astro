@@ -1,0 +1,11 @@
+---
+/** Real marks and one line set, written by tasteskill's icons.mjs (GitHub: SVG Logos, CC0; arrows: Lucide, ISC). */
+import github from '../icons/github.svg?raw';
+import arrow from '../icons/ui-arrow-right.svg?raw';
+import out from '../icons/ui-arrow-up-right.svg?raw';
+interface Props { name: 'github' | 'arrow' | 'out' }
+const svg = { github, arrow, out }[Astro.props.name]
+  .replace(/<svg /, '<svg aria-hidden="true" focusable="false" class="ic" ')
+  .replace(/ width="\d+" height="\d+"/, '');
+---
+<Fragment set:html={svg} />

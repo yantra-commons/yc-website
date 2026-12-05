@@ -20,23 +20,22 @@ const total = bomTotal(p.bom);
         loading={eager ? 'eager' : 'lazy'}
       />
     ) : (
-      <div class="card__type" aria-hidden="true">
+      <div class="card__type grid-paper" aria-hidden="true">
         <strong>{p.title}</strong>
         <ul>{p.tags.slice(0, 4).map((t) => <li>{t}</li>)}</ul>
       </div>
     )}
   </div>
   <div class="card__body">
-    <div class="badges">
+    <div class="card__head">
+      <h3 class="card__title"><a href={href(`/projects/${project.id}/`)}>{p.title}</a></h3>
       <StatusBadge status={p.status} />
-      <span class="badge">{categoryLabel[p.category]}</span>
-      {p.forSale && <span class="badge">Can be ordered</span>}
     </div>
-    <h3 class="card__title"><a href={href(`/projects/${project.id}/`)}>{p.title}</a></h3>
     <p class="card__tagline">{p.tagline}</p>
-    <div class="card__foot">
-      <span>{total > 0 ? `Parts about ${inr(total)}` : 'Software'}</span>
-      <span>{p.buildable ? 'Buildable from source' : 'Source coming'}</span>
-    </div>
+    <dl class="card__spec">
+      <div><dt>Type</dt><dd>{categoryLabel[p.category]}</dd></div>
+      <div><dt>Parts</dt><dd>{total > 0 ? inr(total) : 'Software'}</dd></div>
+      <div><dt>Firmware</dt><dd>{p.license.firmware.replace(/\s*\(.*\)/, '')}</dd></div>
+    </dl>
   </div>
 </article>

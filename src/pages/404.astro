@@ -1,15 +1,16 @@
 ---
 import Base from '../layouts/Base.astro';
 import { href } from '../lib/site';
+import Icon from '../components/Icon.astro';
 ---
 <Base title="Page not found">
-  <header class="page-head page-head--full">
+  <header class="grid-paper page-head page-head--full">
     <div class="wrap" data-enter-simple>
       <p class="label label--accent">404</p>
       <h1>This page is not on the site</h1>
       <p class="lead">It may have moved when a device was renamed.</p>
       <div class="btns">
-        <a class="btn" href={href('/projects/')}>See the devices <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn" href={href('/projects/')}>See the devices <Icon name="arrow" /></a>
         <a class="btn btn--ghost" href={href('/')}>Go to the home page</a>
       </div>
     </div>

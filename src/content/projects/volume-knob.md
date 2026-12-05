@@ -7,9 +7,11 @@ category: input-device
 maker:
   name: Venky
   github: Venkata-Sai-Vishwanath-robo
-cover: ../../assets/projects/volume-knob/cover.jpg
-coverAlt: "The finished volume knob: a black aluminium knob on a rotary encoder, soldered onto a Digispark USB board"
+cover: ../../assets/projects/volume-knob/desk.jpg
+coverAlt: "The volume knob, a knurled grey and black cylinder, plugged into a laptop by a short USB cable on a wooden desk"
 gallery:
+  - src: ../../assets/projects/volume-knob/cover.jpg
+    alt: The electronics inside, an aluminium knob on a rotary encoder soldered onto a Digispark USB board
   - src: ../../assets/projects/volume-knob/side.jpg
     alt: The knob, the encoder and the Digispark board stacked together, seen from the side
   - src: ../../assets/projects/volume-knob/parts.jpg
@@ -26,7 +28,6 @@ bom:
   - { part: Female-to-female jumper wires, qty: 5, costINR: 17 }
   - { part: Knob cap, 6 mm D-shaft, qty: 1, costINR: 40 }
 buildable: true
-forSale: true
 publishedDate: 2026-06-04
 featured: true
 tags: [attiny85, usb-hid, digispark, encoder]

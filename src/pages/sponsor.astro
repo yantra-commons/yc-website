@@ -2,15 +2,16 @@
 import Base from '../layouts/Base.astro';
 import ContactForm from '../components/ContactForm.astro';
 import Sponsors from '../components/Sponsors.astro';
+import Icon from '../components/Icon.astro';
 ---
 <Base title="Sponsor the lab" description="Sponsor Yantra Commons with parts, fabrication or tools. Everything the lab makes stays open for everyone.">
-  <header class="page-head">
+  <header class="grid-paper page-head">
     <div class="wrap" data-enter-simple>
       <p class="label label--accent">Sponsor</p>
       <h1>Sponsor the next open device</h1>
       <p class="lead">Sponsors pay for parts, circuit board runs and the tools we publish with. In return, every file stays open, and your name is on the work.</p>
       <div class="btns">
-        <a class="btn" href="#contact">Talk to us about sponsoring <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn" href="#contact">Talk to us about sponsoring <Icon name="arrow" /></a>
       </div>
     </div>
   </header>
@@ -36,7 +37,7 @@ import Sponsors from '../components/Sponsors.astro';
         </ul>
       </div>
       <div class="cols__b">
-        <ContactForm kind="support" subject="Sponsorship enquiry" submitLabel="Send the message" />
+        <ContactForm subject="Sponsorship enquiry" submitLabel="Send the message" />
       </div>
     </div>
   </section>

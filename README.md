@@ -1,6 +1,6 @@
 # Yantra Commons website
 
-The site for [Yantra Commons](https://yantra-commons.github.io/yc-website/), an open-source hardware lab. It designs small devices, publishes every schematic, firmware file and parts list, and sells finished units to pay for the next device.
+The site for [Yantra Commons](https://yantra-commons.github.io/yc-website/), an open-source hardware lab. It designs small devices and publishes every schematic, firmware file, parts list and case file.
 
 Docs live on [Mintlify](https://yantro.mintlify.app/). Code lives in the [GitHub org](https://github.com/yantra-commons).
 
@@ -25,7 +25,7 @@ There is no backend.
 
 | What | Where it goes |
 | --- | --- |
-| Orders and sponsor contact | A form service at `PUBLIC_FORM_ENDPOINT` (Formspree or similar), because these hold private details. |
+| Sponsor contact | A form service at `PUBLIC_FORM_ENDPOINT` (Formspree or similar), because these hold private details. |
 
 Every form has an email fallback through `PUBLIC_CONTACT_EMAIL`. With no endpoint set, the forms open the visitor's mail app instead.
 
@@ -47,8 +47,8 @@ The site builds for `https://yantra-commons.github.io/yc-website/` by default. F
 
 - Astro with content collections and a Zod schema (`src/content.config.ts`). Static output.
 - Plain CSS with custom properties in `src/styles/global.css`. No framework.
-- About 1 KB of inline JavaScript in total: the devices filter and preselecting a device on the order form. Everything works without it.
-- Fonts self-hosted: Host Grotesk and JetBrains Mono.
+- About 1 KB of inline JavaScript in total: the devices filter. Everything works without it.
+- Fonts self-hosted: Chivo and Chivo Mono.
 - Photographs only, no drawn product art. A device without a photograph shows its name in type.
 
 ## Licence

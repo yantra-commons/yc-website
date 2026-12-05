@@ -1,8 +1,8 @@
 blank_issues_enabled: true
 contact_links:
-  - name: Order a unit or sponsor the lab
-    url: https://yantra-commons.github.io/yc-website/buy/
-    about: Orders and sponsorship go through the forms on the website, not public issues.
+  - name: Sponsor the lab
+    url: https://yantra-commons.github.io/yc-website/sponsor/
+    about: Sponsorship enquiries go through the form on the website, not public issues.
   - name: Build guides
     url: https://yantro.mintlify.app/
     about: Documentation for every published device.

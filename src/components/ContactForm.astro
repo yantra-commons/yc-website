@@ -1,105 +1,64 @@
 ---
 /**
- * Posts to PUBLIC_FORM_ENDPOINT (Formspree or similar) when it is set.
+ * The sponsor enquiry form. Posts to PUBLIC_FORM_ENDPOINT (Formspree or similar) when it is set.
  * Without it, the form opens the visitor's mail app (mailto), and a plain email link is always shown.
  */
 import { site, href, mailto } from '../lib/site';
+import Icon from './Icon.astro';
 
-interface Props {
-  kind: 'buy' | 'support';
-  subject: string;
-  submitLabel: string;
-  projects?: { id: string; title: string }[];
-  selected?: string;
-}
-const { kind, subject, submitLabel, projects = [], selected } = Astro.props;
+interface Props { subject: string; submitLabel: string }
+const { subject, submitLabel } = Astro.props;
 const endpoint = site.formEndpoint;
 const mail = mailto(subject);
 const action = endpoint || (site.contactEmail ? `mailto:${site.contactEmail}?subject=${encodeURIComponent(subject)}` : '');
 const thanks = new URL(href('/thanks/'), Astro.site).toString();
 ---
 {action ? (
-  <form
-    class="form"
-    method="post"
-    action={action}
-    enctype={endpoint ? undefined : 'text/plain'}
-    data-form={kind}
-  >
+  <form class="form" method="post" action={action} enctype={endpoint ? undefined : 'text/plain'}>
     <input type="hidden" name="_subject" value={subject} />
-    <input type="hidden" name="form" value={kind} />
     {endpoint && <input type="hidden" name="_next" value={thanks} />}
     <label class="hp" aria-hidden="true">Leave this empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" /></label>
-
     <div class="form__row">
       <div class="field">
-        <label for={`${kind}-name`}>Name</label>
-        <input id={`${kind}-name`} name="name" autocomplete="name" required />
+        <label for="f-name">Name</label>
+        <input id="f-name" name="name" autocomplete="name" required />
         <p class="err">Write your name so we know who to reply to.</p>
       </div>
       <div class="field">
-        <label for={`${kind}-email`}>Email</label>
-        <input id={`${kind}-email`} name="email" type="email" autocomplete="email" required />
+        <label for="f-email">Email</label>
+        <input id="f-email" name="email" type="email" autocomplete="email" required />
         <p class="err">Write an email address we can reply to, like name@company.com.</p>
       </div>
     </div>
-
-    {kind === 'buy' && (
-      <>
-        <div class="form__row">
-          <div class="field">
-            <label for="buy-project">Device</label>
-            <select id="buy-project" name="project" required>
-              {projects.map((p) => <option value={p.title} data-id={p.id} selected={p.id === selected}>{p.title}</option>)}
-            </select>
-          </div>
-          <div class="field">
-            <label for="buy-qty">Quantity</label>
-            <input id="buy-qty" name="quantity" type="number" min="1" max="500" value="1" inputmode="numeric" required />
-            <p class="err">Write how many you need, from 1 to 500.</p>
-          </div>
-        </div>
-        <div class="field">
-          <label for="buy-country">Country and city</label>
-          <input id="buy-country" name="location" autocomplete="country-name" />
-          <p class="hint">So we can work out shipping. Optional.</p>
-        </div>
-      </>
-    )}
-
-    {kind === 'support' && (
-      <div class="form__row">
-        <div class="field">
-          <label for="support-org">Company</label>
-          <input id="support-org" name="organisation" autocomplete="organization" />
-          <p class="hint">Optional.</p>
-        </div>
-        <div class="field">
-          <label for="support-type">How you want to help</label>
-          <select id="support-type" name="support_type" required>
-            <option>Fund a device</option>
-            <option>Fabrication or manufacturing</option>
-            <option>Tools or services</option>
-            <option>Something else</option>
-          </select>
-        </div>
+    <div class="form__row">
+      <div class="field">
+        <label for="f-org">Company</label>
+        <input id="f-org" name="organisation" autocomplete="organization" />
+        <p class="hint">Optional.</p>
       </div>
-    )}
-
+      <div class="field">
+        <label for="f-type">How you want to help</label>
+        <select id="f-type" name="support_type" required>
+          <option>Fund a device</option>
+          <option>Fabrication or manufacturing</option>
+          <option>Tools or services</option>
+          <option>Something else</option>
+        </select>
+      </div>
+    </div>
     <div class="field">
-      <label for={`${kind}-message`}>Message</label>
-      <textarea id={`${kind}-message`} name="message" rows="5" required></textarea>
+      <label for="f-message">Message</label>
+      <textarea id="f-message" name="message" rows="5" required></textarea>
       <p class="err">Write a line or two about what you have in mind.</p>
     </div>
-
     <div class="form__foot">
-      <button class="btn" type="submit">{submitLabel} <span class="arrow" aria-hidden="true">→</span></button>
+      <button class="btn" type="submit">{submitLabel} <Icon name="arrow" /></button>
       {mail && <p class="form__alt">Or email <a class="link link--accent" href={mail}>{site.contactEmail}</a></p>}
     </div>
     {!endpoint && <p class="notice">This form opens your email app with the details filled in.</p>}
   </form>
 ) : (
   <div class="notice">
-    The form is not connected yet. Open an issue on <a class="link link--accent" href={`${site.githubOrg}`}>our GitHub</a> and we will reply there.
+    The form is not connected yet. Open an issue on <a class="link link--accent" href={`${site.githubOrg}/yc-website/issues`}>our GitHub</a> and we will reply there.
   </div>
 )}

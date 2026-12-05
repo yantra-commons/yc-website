@@ -36,8 +36,6 @@ bom:                             # use [] for software-only projects
   - { part: ESP32 DevKit, qty: 1, costINR: 400, link: https://example.com/part }
   - { part: SG90 servo, qty: 2, costINR: 120 }
 buildable: true                  # can someone build it from the repo today?
-forSale: false
-priceINR: 1499                   # optional, only when forSale is true
 publishedDate: 2026-12-01
 featured: false                  # optional, puts it first on the home page
 sponsor: Bitshala                # optional

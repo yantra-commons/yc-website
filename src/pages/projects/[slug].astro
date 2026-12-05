@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import StatusBadge from '../../components/StatusBadge.astro';
+import Icon from '../../components/Icon.astro';
 import { href, categoryLabel, bomTotal, inr, fmtDate, site } from '../../lib/site';
 
 export async function getStaticPaths() {
@@ -26,22 +27,17 @@ const editUrl = `${site.githubOrg}/yc-website/edit/main/src/content/projects/${p
           <div class="badges">
             <StatusBadge status={p.status} />
             <span class="badge">{categoryLabel[p.category]}</span>
-            {p.forSale && <span class="badge">Can be ordered</span>}
           </div>
           <h1>{p.title}</h1>
           <p class="lead">{p.tagline}</p>
           <div class="btns">
-            {p.forSale ? (
-              <a class="btn" href={href(`/buy/?project=${project.id}`)}>Order a unit <span class="arrow" aria-hidden="true">→</span></a>
-            ) : (
-              <a class="btn" href={p.repo}>Get the source <span class="arrow" aria-hidden="true">→</span></a>
-            )}
-            {p.forSale && <a class="btn btn--ghost" href={p.repo}>Get the source</a>}
-            {!p.forSale && p.docs && <a class="btn btn--ghost" href={p.docs}>Read the build guide</a>}
+            <a class="btn" href={p.repo}><Icon name="github" /> Get the source</a>
+            {p.docs && <a class="btn btn--ghost" href={p.docs}>Read the build guide <Icon name="arrow" /></a>}
+            {!p.docs && p.bom.length > 0 && <a class="btn btn--ghost" href="#bom">See the parts list <Icon name="arrow" /></a>}
           </div>
         </div>
         {p.cover && (
-          <div class="proj-head__media">
+          <div class="proj-head__media frame">
             <Image src={p.cover} alt={p.coverAlt ?? ''} widths={[480, 720, 960, 1280]} sizes="(max-width: 900px) 100vw, 520px" loading="eager" fetchpriority="high" />
           </div>
         )}
@@ -50,7 +46,7 @@ const editUrl = `${site.githubOrg}/yc-website/edit/main/src/content/projects/${p
       <dl class="facts">
         <div><dt>Designed by</dt><dd><a class="link" href={`https://github.com/${p.maker.github}`}>{p.maker.name}</a>{p.sponsor && <><br /><span class="muted">With {p.sponsor}</span></>}</dd></div>
         <div><dt>Licence</dt><dd>Hardware: {p.license.hardware}<br /><span class="muted">Firmware: {p.license.firmware}</span></dd></div>
-        <div><dt>Parts cost</dt><dd>{total > 0 ? `About ${inr(total)}` : 'No hardware'}{p.forSale && p.priceINR && <><br /><span class="muted">Finished unit {inr(p.priceINR)}</span></>}</dd></div>
+        <div><dt>Parts cost</dt><dd>{total > 0 ? `About ${inr(total)}` : 'No hardware'}<br /><span class="muted">{p.bom.length > 0 ? `${p.bom.length} line items` : 'Runs on your computer'}</span></dd></div>
         <div><dt>Published</dt><dd>{fmtDate(p.publishedDate)}<br /><span class="muted">{p.buildable ? 'Buildable from the repository' : 'Not buildable from source yet'}</span></dd></div>
       </dl>
     </div>
@@ -91,7 +87,7 @@ const editUrl = `${site.githubOrg}/yc-website/edit/main/src/content/projects/${p
             <h2>Photographs</h2>
             <ul class="gallery">
               {p.gallery.map((g) => (
-                <li><a href={g.src.src} aria-label={`Open full size: ${g.alt}`}><Image src={g.src} alt={g.alt} widths={[400, 640, 900]} sizes="(max-width: 760px) 100vw, 300px" /></a></li>
+                <li><a class="frame" href={g.src.src} aria-label={`Open full size: ${g.alt}`}><Image src={g.src} alt={g.alt} widths={[400, 640, 900]} sizes="(max-width: 760px) 100vw, 300px" /></a></li>
               ))}
             </ul>
           </div>
@@ -107,13 +103,6 @@ const editUrl = `${site.githubOrg}/yc-website/edit/main/src/content/projects/${p
             {p.docs && <li><a href={p.docs}>Build guide <span aria-hidden="true">↗</span></a></li>}
           </ul>
         </div>
-        {p.forSale && (
-          <div class="panel">
-            <h2>Order a finished {p.title}</h2>
-            <p>{p.priceINR ? `${inr(p.priceINR)} for an assembled, tested unit.` : 'Price on request.'} Every unit sold pays for the parts of the next device.</p>
-            <a class="btn" href={href(`/buy/?project=${project.id}`)}>Order a unit</a>
-          </div>
-        )}
         <div class="panel">
           <h2>Improve this device</h2>
           <p>Found a bug or a better part? Open an issue or a pull request on the repository.</p>

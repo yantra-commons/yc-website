@@ -16,7 +16,6 @@ license:
   firmware: MIT
 bom: []
 buildable: true
-forSale: false
 publishedDate: 2026-03-15
 tags: [rust, cli, serial, arduino, crates-io]
 ---

@@ -49,16 +49,10 @@ const projects = defineCollection({
           )
           .default([]),
         buildable: z.boolean(),
-        forSale: z.boolean().default(false),
-        priceINR: z.number().positive().optional(),
         publishedDate: z.coerce.date(),
         featured: z.boolean().default(false),
         sponsor: z.string().optional(),
         tags: z.array(z.string()).default([]),
-      })
-      .refine((p) => !p.priceINR || p.forSale, {
-        message: 'priceINR only makes sense when forSale is true',
-        path: ['priceINR'],
       })
       .refine((p) => !p.cover || p.coverAlt, {
         message: 'Describe the cover photograph in coverAlt',
