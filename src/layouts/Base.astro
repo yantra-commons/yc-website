@@ -5,26 +5,23 @@ import '../styles/global.css';
 import { Image } from 'astro:assets';
 import logo from '../assets/logo.jpeg';
 import Icon from '../components/Icon.astro';
-import { site, nav, href } from '../lib/site';
+import Sponsors from '../components/Sponsors.astro';
+import { site, href } from '../lib/site';
 
 interface Props {
   title?: string;
   description?: string;
-  image?: string;
   /** The page's first section runs under the fixed nav (the home hero) */
   flush?: boolean;
 }
-const { title, description = site.description, image, flush = false } = Astro.props;
+const { title, description = site.description, flush = false } = Astro.props;
 const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · Open-source hardware lab`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const ogImage = new URL(image ?? href('/og.jpg'), Astro.site);
-const path = Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ''), '') || '/';
-const isCurrent = (h: string) => path === h || (h !== '/' && path.startsWith(h));
+const ogImage = new URL(href('/og.jpg'), Astro.site);
 const year = new Date().getFullYear();
-const hasClose = Astro.slots.has('close');
 ---
 <!doctype html>
-<html lang="en" data-type="product" data-radius="sharp">
+<html lang="en" data-type="product">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -33,7 +30,7 @@ const hasClose = Astro.slots.has('close');
     <link rel="canonical" href={canonical} />
     <link rel="icon" href={href('/favicon.png')} type="image/png" />
     <link rel="apple-touch-icon" href={href('/apple-touch-icon.png')} />
-    <meta name="theme-color" content="#0b3a28" />
+    <meta name="theme-color" content="#040806" />
     <meta name="page-type" content="product" />
     <meta name="site-kind" content="tech" />
     <meta property="og:type" content="website" />
@@ -54,26 +51,11 @@ const hasClose = Astro.slots.has('close');
           <Image src={logo} alt="" width={60} height={60} loading="eager" />
           <span>{site.name}</span>
         </a>
-        <nav aria-label="Main">
-          <ul class="nav__links">
-            {nav.map((n) => (
-              <li><a href={href(n.href)} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a></li>
-            ))}
-            <li><a href={site.docsUrl}>Docs</a></li>
-          </ul>
+        <nav class="nav__links" aria-label="Main">
+          <a href={href('/#mission')}>Mission</a>
+          <a href={href('/#vision')}>Vision</a>
         </nav>
-        <div class="nav__end">
-          <a class="btn btn--sm" href={site.githubOrg}><Icon name="github" /> GitHub</a>
-          <details class="nav__menu">
-            <summary aria-label="Menu"><span class="bars" aria-hidden="true"></span></summary>
-            <nav class="nav__sheet" aria-label="Mobile">
-              <a href={href('/')}>Home</a>
-              {nav.map((n) => <a href={href(n.href)}>{n.label}</a>)}
-              <a href={site.docsUrl}>Docs</a>
-              <a class="btn" href={site.githubOrg}><Icon name="github" /> GitHub</a>
-            </nav>
-          </details>
-        </div>
+        <a class="btn btn--sm btn--ghost nav__gh" href={site.githubOrg}><Icon name="github" /> GitHub</a>
       </div>
     </header>
 
@@ -81,48 +63,26 @@ const hasClose = Astro.slots.has('close');
       <slot />
     </main>
 
-    <footer class:list={['footer', { closing: hasClose }]}>
+    <footer class="footer">
       <div class="wrap">
-        {hasClose && <div class="closing__cta"><slot name="close" /></div>}
-        <div class="closing__links">
-          <div class="footer__grid">
-            <div class="footer__about">
-              <a class="brand" href={href('/')}>
-                <Image src={logo} alt="" width={60} height={60} />
-                <span>{site.name}</span>
-              </a>
-              <p>An open-source hardware lab. Every device is published with its code, its parts list and its build files.</p>
-            </div>
-            <div>
-              <p class="footer__title">Devices</p>
-              <ul>
-                <li><a href={href('/projects/')}>All devices</a></li>
-                <li><a href={site.docsUrl}>Build guides</a></li>
-                <li><a href={site.githubOrg}>Source code</a></li>
-              </ul>
-            </div>
-            <div>
-              <p class="footer__title">Lab</p>
-              <ul>
-                <li><a href={href('/about/')}>About</a></li>
-                <li><a href={href('/sponsor/')}>Sponsor the lab</a></li>
-                <li><a href={`${site.githubOrg}/yc-website/issues`}>Report a problem</a></li>
-              </ul>
-            </div>
-            <div class="fab">
-              <p class="footer__title">Fab notes</p>
-              <ol>
-                <li>Code: <a href="https://opensource.org/license/mit">MIT</a></li>
-                <li>Content: <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
-                <li>Each device carries its own licence</li>
-                <li>Sponsor logos belong to their owners</li>
-              </ol>
-            </div>
+        <div class="footer__top">
+          <p class="footer__word">Build it.<br />Open it.<br />Pass it on.</p>
+          <div class="footer__links">
+            <a href={site.githubOrg}><Icon name="github" /> GitHub <Icon name="out" /></a>
+            <a href={site.docsUrl}>Documentation <Icon name="out" /></a>
+            {site.contactEmail && <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>}
           </div>
-          <div class="footer__legal">
-            <p>© {year} Yantra Commons</p>
-            <p>REV {year} · <a href={`${site.githubOrg}/yc-website`}>yantra-commons/yc-website</a></p>
-          </div>
+        </div>
+        <div class="footer__sponsors">
+          <p class="silk">Supported by</p>
+          <Sponsors />
+        </div>
+        <div class="footer__legal">
+          <p>© {year} Yantra Commons</p>
+          <p>
+            Code <a href="https://opensource.org/license/mit">MIT</a> · content{' '}
+            <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · sponsor logos belong to their owners
+          </p>
         </div>
       </div>
     </footer>

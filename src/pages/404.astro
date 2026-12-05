@@ -4,14 +4,13 @@ import { href } from '../lib/site';
 import Icon from '../components/Icon.astro';
 ---
 <Base title="Page not found">
-  <header class="board page-head page-head--full">
+  <header class="page-head">
     <div class="wrap" data-enter-simple>
-      <p class="silk silk--accent">404</p>
-      <h1>This page is not on the site</h1>
-      <p class="lead">It may have moved when a device was renamed.</p>
+      <p class="silk silk--accent">404 · No connection</p>
+      <h1>This page is not on the board</h1>
+      <p class="lead">The link may be old. The home page has everything there is.</p>
       <div class="btns">
-        <a class="btn" href={href('/projects/')}>See the devices <Icon name="arrow" /></a>
-        <a class="btn btn--ghost" href={href('/')}>Go to the home page</a>
+        <a class="btn" href={href('/')}>Go to the home page <Icon name="arrow" /></a>
       </div>
     </div>
   </header>

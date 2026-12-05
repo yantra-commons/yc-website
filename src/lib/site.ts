@@ -4,17 +4,17 @@ import path from 'node:path';
 export const site = {
   name: 'Yantra Commons',
   description:
-    'Yantra Commons is an open-source hardware lab. We design small devices and publish every schematic, firmware file, parts list and case file.',
+    'Yantra Commons is an open-source hardware lab. We design small, useful devices and publish every part of them, so anyone can understand, repair and improve what they own.',
   docsUrl: 'https://yantro.mintlify.app/',
   githubOrg: 'https://github.com/yantra-commons',
-  formEndpoint: (import.meta.env.PUBLIC_FORM_ENDPOINT as string | undefined)?.trim() || '',
   contactEmail: (import.meta.env.PUBLIC_CONTACT_EMAIL as string | undefined)?.trim() || '',
 };
 
-export const mailto = (subject: string, body = '') =>
-  site.contactEmail
-    ? `mailto:${site.contactEmail}?subject=${encodeURIComponent(subject)}${body ? `&body=${encodeURIComponent(body)}` : ''}`
-    : '';
+/** The two statements on the home page. Edit the words here. */
+export const mission =
+  'We design small, useful hardware and publish every part of it: the schematics, the firmware, the parts and the build files. Anyone can understand it, repair it and make it better.';
+export const vision =
+  'A world where the devices people depend on are open by default. Built in the open, fixed anywhere, and improved by whoever needs them to do more.';
 
 /** Prefix an internal path with the deploy base (GitHub Pages serves under /yc-website/). */
 export const href = (p = '/') => {
@@ -23,19 +23,13 @@ export const href = (p = '/') => {
   return `${base}${p.startsWith('/') ? p : `/${p}`}` || '/';
 };
 
-export const nav = [
-  { label: 'Devices', href: '/projects/' },
-  { label: 'About', href: '/about/' },
-  { label: 'Sponsor', href: '/sponsor/' },
-];
-
-export type Sponsor = { name: string; slug: string; url: string; role: string; logo?: string; shape: 'wide' | 'round' };
+export type Sponsor = { name: string; slug: string; url: string; logo?: string; shape: 'wide' | 'round' };
 
 const sponsorList: Omit<Sponsor, 'logo'>[] = [
-  { name: 'PCBWay', slug: 'pcbway', url: 'https://www.pcbway.com', role: 'Circuit board fabrication and assembly', shape: 'wide' },
-  { name: 'Bitshala', slug: 'bitshala', url: 'https://bitshala.org', role: 'Partner on the Lightning Soundbox', shape: 'wide' },
-  { name: 'iHub DivyaSampark', slug: 'ihub-divyasampark', url: 'https://tih.iitr.ac.in', role: 'Technology innovation hub at IIT Roorkee', shape: 'round' },
-  { name: 'Mintlify', slug: 'mintlify', url: 'https://mintlify.com', role: 'Hosts our build documentation', shape: 'wide' },
+  { name: 'PCBWay', slug: 'pcbway', url: 'https://www.pcbway.com', shape: 'wide' },
+  { name: 'Bitshala', slug: 'bitshala', url: 'https://bitshala.org', shape: 'wide' },
+  { name: 'iHub DivyaSampark', slug: 'ihub-divyasampark', url: 'https://tih.iitr.ac.in', shape: 'round' },
+  { name: 'Mintlify', slug: 'mintlify', url: 'https://mintlify.com', shape: 'wide' },
 ];
 
 /** A logo in public/sponsors/<slug>.svg (or .png/.webp) replaces the text name on the next build. */
@@ -45,25 +39,3 @@ export const sponsors: Sponsor[] = sponsorList.map((s) => {
   );
   return { ...s, logo: ext ? `/sponsors/${s.slug}.${ext}` : undefined };
 });
-
-export const statusLabel = {
-  shipped: 'Shipped',
-  'in-progress': 'In progress',
-  proposed: 'Proposed',
-} as const;
-
-export const categoryLabel = {
-  'input-device': 'Input device',
-  tooling: 'Tooling',
-  payments: 'Payments',
-  actuator: 'Actuator',
-  other: 'Other',
-} as const;
-
-export const inr = (n: number) => `₹${n.toLocaleString('en-IN')}`;
-
-export const bomTotal = (bom: { qty: number; costINR: number }[]) =>
-  bom.reduce((sum, r) => sum + r.qty * r.costINR, 0);
-
-export const fmtDate = (d: Date) =>
-  d.toLocaleDateString('en-GB', { year: 'numeric', month: 'long', timeZone: 'UTC' });

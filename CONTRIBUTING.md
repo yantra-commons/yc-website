@@ -1,6 +1,6 @@
 # Contributing
 
-- **Found a bug in a device?** Open an issue or a pull request on that device's own repository. Each device page links to it.
-- **Fixing this site or a device page?** Open a pull request here. To add a device, follow [docs/adding-a-project.md](docs/adding-a-project.md). CI runs `npm run build`, which validates every device file.
+- **Fixing this site?** Open a pull request. CI runs `npm run build`.
+- **Working on a device?** Open an issue or a pull request on that device's own repository in the [GitHub org](https://github.com/yantra-commons).
 
-Keep copy plain: say what a thing is and what it does. Yantra Commons is an open-source hardware lab, not a registered nonprofit, so do not call it a nonprofit, foundation or organisation.
+Keep copy plain. Yantra Commons is an open-source hardware lab, not a registered nonprofit, so do not call it a nonprofit, foundation or organisation.
