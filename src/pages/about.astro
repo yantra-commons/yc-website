@@ -8,9 +8,9 @@ import Icon from '../components/Icon.astro';
 const shipped = (await getCollection('projects')).filter((p) => p.data.status === 'shipped').length;
 ---
 <Base title="About" description="Yantra Commons is an open-source hardware lab founded by Venky. It designs small devices and publishes everything.">
-  <header class="grid-paper page-head">
+  <header class="board page-head">
     <div class="wrap" data-enter-simple>
-      <p class="label label--accent">About</p>
+      <p class="silk silk--accent">About</p>
       <h1>A lab that publishes everything it makes</h1>
       <p class="lead">Yantra Commons designs small, useful devices that anyone can repair, copy or improve. Founded by Venky, it runs in the open on GitHub.</p>
     </div>
@@ -23,8 +23,8 @@ const shipped = (await getCollection('projects')).filter((p) => p.data.status ==
         <p class="lead">Most gadgets are sealed boxes. When one breaks or the company behind it disappears, it stops being useful.</p>
         <p class="muted">A device with published firmware, a parts list and case files can be fixed with a soldering iron, rebuilt from parts anywhere in the world and changed to fit a need its designer never thought of. That is the only kind we make.</p>
       </div>
-      <div class="split__media frame">
-        <Image src={img} alt="Side view of the volume knob: the knob, the encoder and the USB board stacked together" widths={[480, 720, 1080]} sizes="(max-width: 900px) 100vw, 620px" />
+      <div class="split__media pkg">
+        <span class="pkg__body"><Image src={img} alt="Side view of the volume knob: the knob, the encoder and the USB board stacked together" widths={[480, 720, 1080]} sizes="(max-width: 900px) 100vw, 620px" /></span>
       </div>
     </div>
   </section>

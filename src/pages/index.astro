@@ -3,15 +3,13 @@ import { Image } from 'astro:assets';
 import { getCollection, getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Sponsors from '../components/Sponsors.astro';
-import StatusBadge from '../components/StatusBadge.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import Traces from '../components/Traces.astro';
 import Icon from '../components/Icon.astro';
-import { site, href, categoryLabel, bomTotal, inr } from '../lib/site';
+import { site, href, bomTotal, inr } from '../lib/site';
 import knob from '../assets/projects/volume-knob/desk.jpg';
 import wiring from '../assets/projects/volume-knob/wiring.jpg';
 import parts from '../assets/projects/volume-knob/parts.jpg';
-import knobSide from '../assets/projects/volume-knob/side.jpg';
-import clawclick from '../assets/projects/clawclick/desk.jpg';
-import soundbox from '../assets/projects/lightning-soundbox/counter.jpg';
 
 const projects = (await getCollection('projects')).sort(
   (a, b) => Number(b.data.featured) - Number(a.data.featured) || +b.data.publishedDate - +a.data.publishedDate,
@@ -20,137 +18,132 @@ const n = projects.length;
 const words = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
 const count = words[n] ?? String(n);
 const vk = (await getEntry('projects', 'volume-knob'))!;
+const year = new Date().getFullYear();
 ---
 <Base flush>
-  <section class="hero grid-paper" data-enter aria-labelledby="hero-title">
+  <section class="hero board" data-enter aria-labelledby="hero-title">
+    <span class="hole hole--tl" aria-hidden="true"></span>
+    <span class="hole hole--tr" aria-hidden="true"></span>
+    <p class="edge-silk" aria-hidden="true">YANTRA COMMONS · OPEN HARDWARE · REV {year}</p>
     <div class="wrap">
       <div class="hero-text hero__grid">
         <div class="hero__text">
-          <p class="label label--accent">Open-source hardware lab</p>
+          <p class="silk silk--accent">Open-source hardware lab</p>
           <h1 id="hero-title">Hardware you can build, fix and take apart</h1>
           <p class="lead">Yantra Commons designs small devices and publishes all of it: schematics, firmware, parts lists and case files, under open licences.</p>
           <div class="btns">
             <a class="btn" href={href('/projects/')}>Browse the devices <Icon name="arrow" /></a>
             <a class="btn btn--ghost" href={site.githubOrg}><Icon name="github" /> Open GitHub</a>
           </div>
-          <p class="label hero__fact">Every file for every device is on GitHub</p>
+          <p class="silk hero__fact">Every file for every device is on GitHub</p>
         </div>
         <div class="hero__art">
-          <a class="frame frame--hero" href={href('/projects/volume-knob/')}>
-            <Image src={knob} alt="The volume knob, a knurled grey and black cylinder, plugged into a laptop by a short USB cable on a wooden desk" widths={[771]} sizes="(max-width: 1023px) 100vw, 740px" loading="eager" fetchpriority="high" />
-            <dl class="tblock">
-              <div class="tblock__name"><dt>Device</dt><dd>{vk.data.title}</dd></div>
-              <div><dt>Chip</dt><dd>ATtiny85</dd></div>
-              <div><dt>Interface</dt><dd>USB HID</dd></div>
-              <div><dt>Parts</dt><dd>{inr(bomTotal(vk.data.bom))}</dd></div>
-            </dl>
+          <Traces />
+          <a class="pkg pkg--hero" href={href('/projects/volume-knob/')}>
+            <span class="pkg__ref silk">U1</span>
+            <span class="pkg__body">
+              <Image src={knob} alt="The volume knob, a knurled grey and black cylinder, plugged into a laptop by a short USB cable on a wooden desk" widths={[771]} sizes="(max-width: 1023px) 100vw, 640px" loading="eager" fetchpriority="high" />
+              <span class="tblock">
+                <span class="tblock__name">{vk.data.title}</span>
+                <span>ATtiny85</span><span>USB HID</span><span>{inr(bomTotal(vk.data.bom))}</span>
+              </span>
+            </span>
           </a>
-          <div class="hero__minis">
-            <a class="frame frame--mini" href={href('/projects/lightning-soundbox/')}>
-              <Image src={soundbox} alt="The Lightning Soundbox, a white printed case with a screen and a speaker grille" widths={[387]} sizes="360px" loading="eager" style="object-position: 50% 58%" />
-              <span class="tag">Lightning Soundbox</span>
-            </a>
-            <a class="frame frame--mini" href={href('/projects/clawclick/')}>
-              <Image src={clawclick} alt="The ClawClick macro pad, a grey box with three keys, in front of a laptop" widths={[480, 720]} sizes="360px" loading="eager" style="object-position: 40% 78%" />
-              <span class="tag">ClawClick</span>
-            </a>
-          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section section--screen" aria-labelledby="devices-title">
+  <section class="section section--screen board" aria-labelledby="devices-title">
     <div class="wrap">
       <div class="head head--row">
         <div>
-          <p class="label">Index</p>
+          <p class="silk">U1 – U{n} · Devices</p>
           <h2 id="devices-title">{count} open-source devices</h2>
         </div>
         <a class="btn btn--ghost" href={href('/projects/')}>See every device page <Icon name="arrow" /></a>
       </div>
-      <div class="sheet" role="table" aria-label="Devices">
-        <div class="sheet__row sheet__row--head" role="row">
-          <span role="columnheader"><span class="sr-only">Photo</span></span>
-          <span role="columnheader">Device</span>
-          <span role="columnheader">Type</span>
-          <span role="columnheader">Parts</span>
-          <span role="columnheader">Firmware</span>
-          <span role="columnheader">Status</span>
-        </div>
-        {projects.map((p) => {
-          const total = bomTotal(p.data.bom);
-          return (
-            <a class="sheet__row" role="row" href={href(`/projects/${p.id}/`)}>
-              <span class="sheet__thumb" role="cell">
-                {p.data.cover ? <Image src={p.data.cover} alt="" widths={[160]} sizes="96px" /> : <span class="grid-paper" aria-hidden="true"></span>}
-              </span>
-              <span class="sheet__name" role="cell"><strong>{p.data.title}</strong><span>{p.data.tagline}</span></span>
-              <span class="sheet__mono" role="cell">{categoryLabel[p.data.category]}</span>
-              <span class="sheet__mono" role="cell">{total > 0 ? inr(total) : 'Software'}</span>
-              <span class="sheet__mono" role="cell">{p.data.license.firmware.replace(/\s*\(.*\)/, '')}</span>
-              <span role="cell"><StatusBadge status={p.data.status} /></span>
-            </a>
-          );
-        })}
+      <div class="grid">
+        {projects.map((p, i) => <ProjectCard project={p} ref={`U${i + 1}`} />)}
+        <a class="nc" href={site.githubOrg}>
+          <span class="silk">NC · Next</span>
+          <strong>The next device is on the bench</strong>
+          <span>Follow the work on GitHub <Icon name="out" /></span>
+        </a>
       </div>
     </div>
   </section>
 
-  <section class="section section--screen section--surface" aria-labelledby="how-title">
-    <div class="wrap split">
-      <div class="split__text">
-        <p class="label">Process</p>
+  <section class="section section--screen board board--pour" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="head">
+        <p class="silk">Process</p>
         <h2 id="how-title">How a device gets made</h2>
         <p class="lead">One device at a time, from the first sketch to a build guide anyone can follow.</p>
-        <ol class="rows">
-          <li><span class="rows__n">01</span><div><h3>Design the device</h3><p>A small, real problem and a device for it: the circuit, the firmware and the case.</p></div></li>
-          <li><span class="rows__n">02</span><div><h3>Build the prototype</h3><p>Built, broken and rebuilt on the bench until it works every time, with every fault written down.</p></div></li>
-          <li><span class="rows__n">03</span><div><h3>Publish the device files</h3><p>Code, parts list, wiring and case files go on GitHub under an open licence, with a build guide in the docs.</p></div></li>
-        </ol>
       </div>
-      <div class="split__media frame frame--tall">
-        <Image src={wiring} alt="Wiring for the volume knob: labelled wires from the encoder module to the Digispark USB board" widths={[640, 960, 1280, 1540]} sizes="(max-width: 900px) 100vw, 740px" />
+      <ol class="flow">
+        <li class="fp">
+          <span class="silk">S1</span>
+          <h3>Design the device</h3>
+          <p>A small, real problem and a device for it: the circuit, the firmware and the case.</p>
+        </li>
+        <li class="fp">
+          <span class="silk">S2</span>
+          <h3>Build the prototype</h3>
+          <p>Built, broken and rebuilt on the bench until it works every time, with every fault written down.</p>
+        </li>
+        <li class="fp">
+          <span class="silk">S3</span>
+          <h3>Publish the device files</h3>
+          <p>Code, parts list, wiring and case files go on GitHub under an open licence, with a build guide.</p>
+        </li>
+      </ol>
+      <div class="flow__photo pkg">
+        <span class="pkg__body">
+          <Image src={wiring} alt="Wiring for the volume knob: labelled wires from the encoder module to the Digispark USB board" widths={[640, 960, 1280, 1540]} sizes="(max-width: 1360px) 92vw, 1280px" />
+        </span>
       </div>
     </div>
   </section>
 
-  <section class="section section--screen" aria-labelledby="open-title">
+  <section class="section section--screen board" aria-labelledby="open-title">
     <div class="wrap">
       <div class="head head--row">
         <div>
-          <p class="label">Open by default</p>
+          <p class="silk">Pinout</p>
           <h2 id="open-title">What every device ships with</h2>
         </div>
-        <div class="btns">
-          <a class="btn" href={site.docsUrl}>Read the build guides <Icon name="arrow" /></a>
-        </div>
+        <a class="btn" href={site.docsUrl}>Read the build guides <Icon name="arrow" /></a>
       </div>
-      <div class="bench">
-        <div class="bench__photo frame">
-          <Image src={parts} alt="The volume knob's parts laid out: a Digispark USB board, a rotary encoder module and an aluminium knob" widths={[640, 960, 1280, 1600]} sizes="(max-width: 900px) 100vw, 740px" />
+      <div class="pinout">
+        <ul class="pinout__side pinout__side--l">
+          <li><span class="pin">1</span><span class="lead-line"></span><span><b>Firmware</b>Source for the chip and any app</span></li>
+          <li><span class="pin">2</span><span class="lead-line"></span><span><b>Hardware</b>Wiring or circuit board files</span></li>
+          <li><span class="pin">3</span><span class="lead-line"></span><span><b>Parts list</b>Every part and what it costs</span></li>
+        </ul>
+        <div class="pkg pkg--pinout">
+          <span class="pkg__body">
+            <Image src={parts} alt="The volume knob's parts laid out: a Digispark USB board, a rotary encoder module and an aluminium knob" widths={[480, 720, 960]} sizes="(max-width: 900px) 100vw, 420px" />
+          </span>
         </div>
-        <dl class="spec">
-          <div><dt>Firmware</dt><dd>Source code for the chip, and for the phone or desktop app where there is one</dd></div>
-          <div><dt>Hardware</dt><dd>Wiring diagrams or circuit board files</dd></div>
-          <div><dt>Parts list</dt><dd>Every part, how many, and what each one costs</dd></div>
-          <div><dt>Case</dt><dd>Files to 3D print, where the device has a case</dd></div>
-          <div><dt>Docs</dt><dd>A step-by-step build guide, and what went wrong</dd></div>
-          <div><dt>Licence</dt><dd>An open licence on every repository</dd></div>
-        </dl>
+        <ul class="pinout__side pinout__side--r">
+          <li><span class="pin">4</span><span class="lead-line"></span><span><b>Case</b>Files to 3D print, where there is a case</span></li>
+          <li><span class="pin">5</span><span class="lead-line"></span><span><b>Docs</b>A build guide, and what went wrong</span></li>
+          <li><span class="pin">6</span><span class="lead-line"></span><span><b>Licence</b>An open licence on every repository</span></li>
+        </ul>
       </div>
     </div>
   </section>
 
-  <section class="section section--screen section--inv" aria-labelledby="sponsors-title">
+  <section class="section board board--deep" aria-labelledby="sponsors-title">
     <div class="wrap">
       <div class="head head--row">
         <div>
-          <p class="label">Sponsors</p>
+          <p class="silk">J1 – J4 · Sponsors</p>
           <h2 id="sponsors-title">Sponsors of the devices</h2>
           <p class="lead">They cover fabrication, parts and tools, so every file can stay free.</p>
         </div>
-        <a class="btn btn--light" href={href('/sponsor/')}>Become a sponsor <Icon name="arrow" /></a>
+        <a class="btn btn--ghost" href={href('/sponsor/')}>Become a sponsor <Icon name="arrow" /></a>
       </div>
       <Sponsors roles />
     </div>
@@ -159,6 +152,7 @@ const vk = (await getEntry('projects', 'volume-knob'))!;
   <div slot="close" class="close">
     <div class="close__head">
       <div>
+        <p class="silk silk--accent">Your bench</p>
         <h2 id="close-title">Build one on your own bench</h2>
         <p class="lead">Pick a device, order the parts on its list and follow the guide. Questions go in the repository's issues.</p>
       </div>
@@ -167,8 +161,5 @@ const vk = (await getEntry('projects', 'volume-knob'))!;
         <a class="btn btn--ghost" href={site.docsUrl}>Read the build guides</a>
       </div>
     </div>
-    <a class="close__photo frame" href={href('/projects/volume-knob/')}>
-      <Image src={knobSide} alt="The volume knob's electronics from the side: knob, encoder and USB board stacked and soldered together" widths={[640, 1080]} sizes="(max-width: 1360px) 92vw, 1280px" />
-    </a>
   </div>
 </Base>

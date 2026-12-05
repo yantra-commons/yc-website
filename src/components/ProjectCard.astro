@@ -1,41 +1,39 @@
 ---
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
-import StatusBadge from './StatusBadge.astro';
-import { href, categoryLabel, bomTotal, inr } from '../lib/site';
+import { href, categoryLabel, bomTotal, inr, statusLabel } from '../lib/site';
 
-interface Props { project: CollectionEntry<'projects'>; eager?: boolean }
-const { project, eager = false } = Astro.props;
+interface Props { project: CollectionEntry<'projects'>; eager?: boolean; ref?: string }
+const { project, eager = false, ref } = Astro.props;
 const p = project.data;
 const total = bomTotal(p.bom);
 ---
 <article class="card" data-status={p.status} data-category={p.category}>
-  <div class="card__media">
-    {p.cover ? (
-      <Image
-        src={p.cover}
-        alt={p.coverAlt ?? ''}
-        widths={[480, 720, 960]}
-        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 420px"
-        loading={eager ? 'eager' : 'lazy'}
-      />
-    ) : (
-      <div class="card__type grid-paper" aria-hidden="true">
-        <strong>{p.title}</strong>
-        <ul>{p.tags.slice(0, 4).map((t) => <li>{t}</li>)}</ul>
-      </div>
-    )}
+  <div class="pkg">
+    <div class="pkg__body">
+      {p.cover ? (
+        <Image
+          src={p.cover}
+          alt={p.coverAlt ?? ''}
+          widths={[480, 720, 960]}
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
+          loading={eager ? 'eager' : 'lazy'}
+        />
+      ) : (
+        <div class="pkg__die" aria-hidden="true">
+          <strong>{p.title}</strong>
+          <span>{p.tags.slice(0, 3).join(' · ')}</span>
+        </div>
+      )}
+    </div>
   </div>
   <div class="card__body">
     <div class="card__head">
-      <h3 class="card__title"><a href={href(`/projects/${project.id}/`)}>{p.title}</a></h3>
-      <StatusBadge status={p.status} />
+      {ref && <span class="silk">{ref}</span>}
+      <span class={`led led--${p.status}`}>{statusLabel[p.status]}</span>
     </div>
+    <h3 class="card__title"><a href={href(`/projects/${project.id}/`)}>{p.title}</a></h3>
     <p class="card__tagline">{p.tagline}</p>
-    <dl class="card__spec">
-      <div><dt>Type</dt><dd>{categoryLabel[p.category]}</dd></div>
-      <div><dt>Parts</dt><dd>{total > 0 ? inr(total) : 'Software'}</dd></div>
-      <div><dt>Firmware</dt><dd>{p.license.firmware.replace(/\s*\(.*\)/, '')}</dd></div>
-    </dl>
+    <p class="card__spec">{categoryLabel[p.category]} · {total > 0 ? `Parts ${inr(total)}` : 'Software'} · {p.license.firmware.replace(/\s*\(.*\)/, '')}</p>
   </div>
 </article>

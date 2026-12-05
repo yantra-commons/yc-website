@@ -12,9 +12,9 @@ const statuses = Object.entries(statusLabel) as [keyof typeof statusLabel, strin
 const categories = Object.entries(categoryLabel) as [keyof typeof categoryLabel, string][];
 ---
 <Base title="Devices" description="Every Yantra Commons device: open-source hardware with its firmware, its licence and a priced parts list.">
-  <header class="grid-paper page-head">
+  <header class="board page-head">
     <div class="wrap" data-enter-simple>
-      <p class="label label--accent">Devices</p>
+      <p class="silk silk--accent">Devices</p>
       <h1>Open hardware you can build from source</h1>
       <p class="lead">Each device has its repository, its licence and a priced parts list. Filter by where it stands or what kind of thing it is.</p>
     </div>
@@ -39,9 +39,9 @@ const categories = Object.entries(categoryLabel) as [keyof typeof categoryLabel,
         </fieldset>
       </form>
 
-      <p class="results label" id="results" aria-live="polite">{projects.length} devices</p>
+      <p class="results silk" id="results" aria-live="polite">{projects.length} devices</p>
       <div class="grid" id="grid">
-        {projects.map((p, i) => <ProjectCard project={p} eager={i < 3} />)}
+        {projects.map((p, i) => <ProjectCard project={p} eager={i < 3} ref={`U${i + 1}`} />)}
       </div>
       <div class="empty" id="empty" hidden>
         <p>No device matches both filters yet. <a class="link link--accent" href={href('/projects/')}>Clear the filters</a>.</p>

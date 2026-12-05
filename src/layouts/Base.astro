@@ -1,6 +1,6 @@
 ---
-import '@fontsource-variable/chivo/wght.css';
-import '@fontsource-variable/chivo-mono/wght.css';
+import '@fontsource-variable/martian-mono/standard.css';
+import '@fontsource-variable/instrument-sans/wght.css';
 import '../styles/global.css';
 import { Image } from 'astro:assets';
 import logo from '../assets/logo.jpeg';
@@ -33,7 +33,7 @@ const hasClose = Astro.slots.has('close');
     <link rel="canonical" href={canonical} />
     <link rel="icon" href={href('/favicon.png')} type="image/png" />
     <link rel="apple-touch-icon" href={href('/apple-touch-icon.png')} />
-    <meta name="theme-color" content="#dfdedb" />
+    <meta name="theme-color" content="#0b3a28" />
     <meta name="page-type" content="product" />
     <meta name="site-kind" content="tech" />
     <meta property="og:type" content="website" />
@@ -63,14 +63,14 @@ const hasClose = Astro.slots.has('close');
           </ul>
         </nav>
         <div class="nav__end">
-          <a class="btn btn--sm btn--ink" href={site.githubOrg}><Icon name="github" /> GitHub</a>
+          <a class="btn btn--sm" href={site.githubOrg}><Icon name="github" /> GitHub</a>
           <details class="nav__menu">
             <summary aria-label="Menu"><span class="bars" aria-hidden="true"></span></summary>
             <nav class="nav__sheet" aria-label="Mobile">
               <a href={href('/')}>Home</a>
               {nav.map((n) => <a href={href(n.href)}>{n.label}</a>)}
               <a href={site.docsUrl}>Docs</a>
-              <a class="btn btn--ink" href={site.githubOrg}><Icon name="github" /> GitHub</a>
+              <a class="btn" href={site.githubOrg}><Icon name="github" /> GitHub</a>
             </nav>
           </details>
         </div>
@@ -106,22 +106,22 @@ const hasClose = Astro.slots.has('close');
               <ul>
                 <li><a href={href('/about/')}>About</a></li>
                 <li><a href={href('/sponsor/')}>Sponsor the lab</a></li>
-              </ul>
-            </div>
-            <div>
-              <p class="footer__title">This site</p>
-              <ul>
-                <li><a href={`${site.githubOrg}/yc-website`}>Site source</a></li>
                 <li><a href={`${site.githubOrg}/yc-website/issues`}>Report a problem</a></li>
               </ul>
+            </div>
+            <div class="fab">
+              <p class="footer__title">Fab notes</p>
+              <ol>
+                <li>Code: <a href="https://opensource.org/license/mit">MIT</a></li>
+                <li>Content: <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+                <li>Each device carries its own licence</li>
+                <li>Sponsor logos belong to their owners</li>
+              </ol>
             </div>
           </div>
           <div class="footer__legal">
             <p>© {year} Yantra Commons</p>
-            <p>
-              Code <a href="https://opensource.org/license/mit">MIT</a>, content{' '}
-              <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Sponsor logos belong to their owners.
-            </p>
+            <p>REV {year} · <a href={`${site.githubOrg}/yc-website`}>yantra-commons/yc-website</a></p>
           </div>
         </div>
       </div>
