@@ -7,8 +7,6 @@ category: tooling
 maker:
   name: Venky
   github: Venkata-Sai-Vishwanath-robo
-cover: ../../assets/projects/com-com/cover.svg
-coverAlt: "A terminal running com-com, listing an Arduino Uno on COM3 and an ESP32 on COM7 with their nicknames"
 repo: https://github.com/yantra-commons/comcom
 repos:
   - label: crates.io

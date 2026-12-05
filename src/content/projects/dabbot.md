@@ -7,8 +7,6 @@ category: actuator
 maker:
   name: Venky
   github: Venkata-Sai-Vishwanath-robo
-cover: ../../assets/projects/dabbot/cover.svg
-coverAlt: "How DabBot works, from the Android app over Bluetooth to an ESP32 driving an SG90 servo that presses a switch"
 repo: https://github.com/yantra-commons/DabBot-Hardware
 repos:
   - label: Android app and firmware
@@ -30,7 +28,7 @@ tags: [esp32, servo, bluetooth, android, smart-home]
 
 ## The problem
 
-Commercial button-pushers like the SwitchBot cost several thousand rupees and depend on a cloud account. Most homes are full of switches and appliances that will never be smart.
+Commercial button-pushers cost many times their parts and depend on a cloud account. Most homes are full of switches and appliances that will never be smart.
 
 ## How it works
 

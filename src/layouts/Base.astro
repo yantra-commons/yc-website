@@ -1,34 +1,38 @@
 ---
-import '@fontsource-variable/mona-sans/standard.css';
-import '@fontsource-variable/geist-mono/wght.css';
+import '@fontsource-variable/host-grotesk/wght.css';
+import '@fontsource-variable/jetbrains-mono/wght.css';
 import '../styles/global.css';
 import { Image } from 'astro:assets';
 import logo from '../assets/logo.jpeg';
-import { site, nav, href, issueUrl } from '../lib/site';
+import { site, nav, href } from '../lib/site';
 
 interface Props {
   title?: string;
   description?: string;
   image?: string;
+  /** The page's first section runs under the fixed nav (the home hero) */
+  flush?: boolean;
 }
-const { title, description = site.description, image } = Astro.props;
-const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · Open-source hardware from Bengaluru`;
+const { title, description = site.description, image, flush = false } = Astro.props;
+const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · Open-source hardware lab`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image ?? href('/og.jpg'), Astro.site);
 const path = Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ''), '') || '/';
 const isCurrent = (h: string) => path === h || (h !== '/' && path.startsWith(h));
 const year = new Date().getFullYear();
+const hasClose = Astro.slots.has('close');
 ---
 <!doctype html>
-<html lang="en-IN" data-type="product">
+<html lang="en" data-type="product">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" href={href('/favicon.svg')} type="image/svg+xml" />
-    <meta name="theme-color" content="#161c1a" />
+    <link rel="icon" href={href('/favicon.png')} type="image/png" />
+    <link rel="apple-touch-icon" href={href('/apple-touch-icon.png')} />
+    <meta name="theme-color" content="#0c0a08" />
     <meta name="page-type" content="product" />
     <meta name="site-kind" content="tech" />
     <meta property="og:type" content="website" />
@@ -39,14 +43,14 @@ const year = new Date().getFullYear();
     <meta property="og:image" content={ogImage} />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="sitemap" href={href('/sitemap-index.xml')} />
-    <slot name="head" />
+    <script is:inline>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
     <header class="nav">
       <div class="wrap nav__in">
+        <a class="skip" href="#main">Skip to content</a>
         <a class="brand" href={href('/')}>
-          <Image src={logo} alt="" width={64} height={64} loading="eager" />
+          <Image src={logo} alt="" width={60} height={60} loading="eager" />
           <span>{site.name}</span>
         </a>
         <nav aria-label="Main">
@@ -59,7 +63,7 @@ const year = new Date().getFullYear();
         <div class="nav__end">
           <a class="nav__ext" href={site.docsUrl}>Docs</a>
           <a class="nav__ext" href={site.githubOrg}>GitHub</a>
-          <a class="btn btn--sm" href={href('/submit/')}>Submit a project</a>
+          <a class="btn btn--sm" href={href('/buy/')}>Order a unit</a>
           <details class="nav__menu">
             <summary aria-label="Menu"><span class="bars" aria-hidden="true"></span></summary>
             <nav class="nav__sheet" aria-label="Mobile">
@@ -67,58 +71,60 @@ const year = new Date().getFullYear();
               {nav.map((n) => <a href={href(n.href)}>{n.label}</a>)}
               <a href={site.docsUrl}>Docs</a>
               <a href={site.githubOrg}>GitHub</a>
-              <a class="btn" href={href('/submit/')}>Submit a project</a>
+              <a class="btn" href={href('/buy/')}>Order a unit</a>
             </nav>
           </details>
         </div>
       </div>
     </header>
 
-    <main id="main">
+    <main id="main" class:list={[{ 'main--flush': flush }]}>
       <slot />
     </main>
 
-    <footer class="footer">
+    <footer class:list={['footer', { closing: hasClose }]}>
       <div class="wrap">
+        {hasClose && <div class="closing__cta"><slot name="close" /></div>}
+        <div class="closing__links">
         <div class="footer__grid">
           <div class="footer__about">
             <a class="brand" href={href('/')}>
-              <Image src={logo} alt="" width={64} height={64} />
-              <span style="color: var(--ink)">{site.name}</span>
+              <Image src={logo} alt="" width={60} height={60} />
+              <span>{site.name}</span>
             </a>
-            <p>An open-source hardware project from {site.city}. We fund components for students, review their builds and publish the good ones openly.</p>
+            <p>An open-source hardware lab. Every device we make is published with its code, its parts list and its build files.</p>
           </div>
           <div>
-            <h2>Projects</h2>
+            <p class="footer__title">Devices</p>
             <ul>
-              <li><a class="link" href={href('/projects/')}>All projects</a></li>
-              <li><a class="link" href={href('/buy/')}>Buy a build</a></li>
-              <li><a class="link" href={site.docsUrl}>Build guides</a></li>
+              <li><a href={href('/projects/')}>All devices</a></li>
+              <li><a href={href('/buy/')}>Order a unit</a></li>
+              <li><a href={site.docsUrl}>Build guides</a></li>
             </ul>
           </div>
           <div>
-            <h2>Take part</h2>
+            <p class="footer__title">Lab</p>
             <ul>
-              <li><a class="link" href={href('/submit/')}>Submit a project</a></li>
-              <li><a class="link" href={issueUrl('build-review.yml')}>Request a review</a></li>
-              <li><a class="link" href={href('/support/')}>Sponsor or donate</a></li>
+              <li><a href={href('/about/')}>About</a></li>
+              <li><a href={href('/sponsor/')}>Sponsor the lab</a></li>
+              <li><a href={site.githubOrg}>GitHub</a></li>
             </ul>
           </div>
           <div>
-            <h2>Yantra Commons</h2>
+            <p class="footer__title">This site</p>
             <ul>
-              <li><a class="link" href={href('/about/')}>About</a></li>
-              <li><a class="link" href={site.githubOrg}>GitHub</a></li>
-              <li><a class="link" href={`${site.githubOrg}/yc-website`}>Edit this site</a></li>
+              <li><a href={`${site.githubOrg}/yc-website`}>Source code</a></li>
+              <li><a href={`${site.githubOrg}/yc-website/issues`}>Report a problem</a></li>
             </ul>
           </div>
         </div>
         <div class="footer__legal">
-          <p>© {year} Yantra Commons, {site.city}</p>
+          <p>© {year} Yantra Commons</p>
           <p>
-            Code under <a href="https://opensource.org/license/mit">MIT</a>. Content under{' '}
-            <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.{' '}Each project carries its own hardware and firmware licence.
+            Code <a href="https://opensource.org/license/mit">MIT</a>, content{' '}
+            <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Sponsor logos belong to their owners.
           </p>
+        </div>
         </div>
       </div>
     </footer>

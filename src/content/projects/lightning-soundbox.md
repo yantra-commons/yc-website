@@ -7,8 +7,8 @@ category: payments
 maker:
   name: Venky
   github: Venkata-Sai-Vishwanath-robo
-cover: ../../assets/projects/lightning-soundbox/cover.svg
-coverAlt: "How the Lightning Soundbox works, from the merchant's BTCPay Server to the ESP32 on the counter"
+cover: ../../assets/projects/lightning-soundbox/counter.jpg
+coverAlt: "The Lightning Soundbox on a counter: a white printed case with a colour screen above a round speaker grille"
 repo: https://github.com/yantra-commons/Lightning-Soundbox
 repos:
   - label: Cashu plugin

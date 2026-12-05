@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import StatusBadge from '../../components/StatusBadge.astro';
-import { href, categoryLabel, bomTotal, inr, fmtDate, issueUrl, site } from '../../lib/site';
+import { href, categoryLabel, bomTotal, inr, fmtDate, site } from '../../lib/site';
 
 export async function getStaticPaths() {
   const projects = await getCollection('projects');
@@ -18,21 +18,21 @@ const total = bomTotal(p.bom);
 const editUrl = `${site.githubOrg}/yc-website/edit/main/src/content/projects/${project.id}.md`;
 ---
 <Base title={p.title} description={p.tagline}>
-  <header class="proj-head">
+  <header class:list={['proj-head', { 'proj-head--plain': !p.cover }]}>
     <div class="wrap">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href={href('/projects/')}>← All projects</a></nav>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href={href('/projects/')}>← All devices</a></nav>
       <div class="proj-head__grid">
         <div class="proj-head__text" data-enter-simple>
-          <div class="card__meta">
+          <div class="badges">
             <StatusBadge status={p.status} />
-            <span class="badge badge--plain">{categoryLabel[p.category]}</span>
-            {p.forSale && <span class="badge badge--plain">Available to buy</span>}
+            <span class="badge">{categoryLabel[p.category]}</span>
+            {p.forSale && <span class="badge">Can be ordered</span>}
           </div>
-          <h1 class="h1">{p.title}</h1>
+          <h1>{p.title}</h1>
           <p class="lead">{p.tagline}</p>
           <div class="btns">
             {p.forSale ? (
-              <a class="btn" href={href(`/buy/?project=${project.id}`)}>Ask to buy one <span class="arrow" aria-hidden="true">→</span></a>
+              <a class="btn" href={href(`/buy/?project=${project.id}`)}>Order a unit <span class="arrow" aria-hidden="true">→</span></a>
             ) : (
               <a class="btn" href={p.repo}>Get the source <span class="arrow" aria-hidden="true">→</span></a>
             )}
@@ -40,21 +40,23 @@ const editUrl = `${site.githubOrg}/yc-website/edit/main/src/content/projects/${p
             {!p.forSale && p.docs && <a class="btn btn--ghost" href={p.docs}>Read the build guide</a>}
           </div>
         </div>
-        <div class="proj-head__media">
-          <Image src={p.cover} alt={p.coverAlt} widths={[640, 960, 1280]} sizes="(max-width: 900px) 100vw, 620px" loading="eager" fetchpriority="high" />
-        </div>
+        {p.cover && (
+          <div class="proj-head__media">
+            <Image src={p.cover} alt={p.coverAlt ?? ''} widths={[480, 720, 960, 1280]} sizes="(max-width: 900px) 100vw, 520px" loading="eager" fetchpriority="high" />
+          </div>
+        )}
       </div>
 
       <dl class="facts">
-        <div><dt>Maker</dt><dd><a class="link" href={`https://github.com/${p.maker.github}`}>{p.maker.name}</a>{p.maker.college && <span class="muted">, {p.maker.college}</span>}</dd></div>
+        <div><dt>Designed by</dt><dd><a class="link" href={`https://github.com/${p.maker.github}`}>{p.maker.name}</a>{p.sponsor && <><br /><span class="muted">With {p.sponsor}</span></>}</dd></div>
         <div><dt>Licence</dt><dd>Hardware: {p.license.hardware}<br /><span class="muted">Firmware: {p.license.firmware}</span></dd></div>
-        <div><dt>Parts cost</dt><dd>{total > 0 ? `About ${inr(total)}` : 'No hardware'}{p.forSale && p.priceINR && <><br /><span class="muted">Built unit {inr(p.priceINR)}</span></>}</dd></div>
-        <div><dt>Published</dt><dd>{fmtDate(p.publishedDate)}<br /><span class="muted">{p.buildable ? 'Buildable from the repo today' : 'Not buildable from the repo yet'}</span></dd></div>
+        <div><dt>Parts cost</dt><dd>{total > 0 ? `About ${inr(total)}` : 'No hardware'}{p.forSale && p.priceINR && <><br /><span class="muted">Finished unit {inr(p.priceINR)}</span></>}</dd></div>
+        <div><dt>Published</dt><dd>{fmtDate(p.publishedDate)}<br /><span class="muted">{p.buildable ? 'Buildable from the repository' : 'Not buildable from source yet'}</span></dd></div>
       </dl>
     </div>
   </header>
 
-  <section class="section" style="padding-top: clamp(56px, 7vw, 96px)">
+  <section class="section" style="border-top: 0; padding-top: clamp(56px, 7vw, 96px)">
     <div class="wrap proj-body">
       <div class="proj-body__main">
         <article class="prose">
@@ -62,11 +64,11 @@ const editUrl = `${site.githubOrg}/yc-website/edit/main/src/content/projects/${p
         </article>
 
         {p.bom.length > 0 && (
-          <div style="margin-top: clamp(56px, 6vw, 80px)">
-            <h2 class="h3" style="margin-bottom: 20px" id="bom">Parts list</h2>
+          <div class="block">
+            <h2 id="bom">Parts list</h2>
             <div class="table-scroll">
               <table class="bom">
-                <caption>Approximate Indian prices, in rupees. Prices vary by supplier.</caption>
+                <caption>Approximate prices in Indian rupees from typical suppliers. Prices vary.</caption>
                 <thead><tr><th scope="col">Part</th><th scope="col" class="num">Qty</th><th scope="col" class="num">Each</th><th scope="col" class="num">Total</th></tr></thead>
                 <tbody>
                   {p.bom.map((r) => (
@@ -85,11 +87,11 @@ const editUrl = `${site.githubOrg}/yc-website/edit/main/src/content/projects/${p
         )}
 
         {p.gallery.length > 0 && (
-          <div style="margin-top: clamp(56px, 6vw, 80px)">
-            <h2 class="h3" style="margin-bottom: 20px">Photographs</h2>
+          <div class="block">
+            <h2>Photographs</h2>
             <ul class="gallery">
               {p.gallery.map((g) => (
-                <li><a href={g.src.src}><Image src={g.src} alt={g.alt} widths={[400, 640, 900]} sizes="(max-width: 760px) 100vw, 300px" /></a></li>
+                <li><a href={g.src.src} aria-label={`Open full size: ${g.alt}`}><Image src={g.src} alt={g.alt} widths={[400, 640, 900]} sizes="(max-width: 760px) 100vw, 300px" /></a></li>
               ))}
             </ul>
           </div>
@@ -107,17 +109,17 @@ const editUrl = `${site.githubOrg}/yc-website/edit/main/src/content/projects/${p
         </div>
         {p.forSale && (
           <div class="panel">
-            <h2>Buy a built {p.title}</h2>
-            <p>{p.priceINR ? `${inr(p.priceINR)} for an assembled, tested unit.` : 'Price on request.'} Sales fund the next round of student projects.</p>
-            <a class="btn" href={href(`/buy/?project=${project.id}`)}>Ask to buy one</a>
+            <h2>Order a finished {p.title}</h2>
+            <p>{p.priceINR ? `${inr(p.priceINR)} for an assembled, tested unit.` : 'Price on request.'} Every unit sold pays for the parts of the next device.</p>
+            <a class="btn" href={href(`/buy/?project=${project.id}`)}>Order a unit</a>
           </div>
         )}
         <div class="panel">
-          <h2>Improve this project</h2>
-          <p>Found a fix or built one yourself? Open a pull request on the repo, or correct this page.</p>
+          <h2>Improve this device</h2>
+          <p>Found a bug or a better part? Open an issue or a pull request on the repository.</p>
           <ul>
+            <li><a href={`${p.repo}/issues`}>Open an issue <span aria-hidden="true">↗</span></a></li>
             <li><a href={editUrl}>Edit this page <span aria-hidden="true">↗</span></a></li>
-            <li><a href={issueUrl('build-review.yml')}>Request a review of your build <span aria-hidden="true">↗</span></a></li>
           </ul>
         </div>
       </aside>

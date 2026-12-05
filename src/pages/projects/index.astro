@@ -11,18 +11,18 @@ const count = (key: 'status' | 'category', v: string) => projects.filter((p) => 
 const statuses = Object.entries(statusLabel) as [keyof typeof statusLabel, string][];
 const categories = Object.entries(categoryLabel) as [keyof typeof categoryLabel, string][];
 ---
-<Base title="Projects" description="Every Yantra Commons project: open-source hardware with schematics, firmware and a parts list priced in rupees.">
+<Base title="Devices" description="Every Yantra Commons device: open-source hardware with its firmware, its licence and a priced parts list.">
   <header class="page-head">
     <div class="wrap" data-enter-simple>
-      <p class="eyebrow">Projects</p>
-      <h1 class="h1">Open hardware you can build or buy</h1>
-      <p class="lead">Each project has its repo, its licence and a parts list priced in rupees. Filter by where it stands or what kind of thing it is.</p>
+      <p class="label label--accent">Devices</p>
+      <h1>Open hardware you can build or order</h1>
+      <p class="lead">Each device has its repository, its licence and a priced parts list. Filter by where it stands or what kind of thing it is.</p>
     </div>
   </header>
 
-  <section class="section" style="padding-top: 0" aria-label="Project list">
+  <section class="section section--flush" aria-label="Device list">
     <div class="wrap">
-      <form class="filters" id="filters" aria-label="Filter projects">
+      <form class="filters" id="filters" aria-label="Filter devices">
         <fieldset class="filters__row">
           <legend>Status</legend>
           <label class="chip"><input type="radio" name="status" value="all" checked /><span>All <small>{projects.length}</small></span></label>
@@ -39,12 +39,12 @@ const categories = Object.entries(categoryLabel) as [keyof typeof categoryLabel,
         </fieldset>
       </form>
 
-      <p class="results" id="results" aria-live="polite">{projects.length} projects</p>
+      <p class="results label" id="results" aria-live="polite">{projects.length} devices</p>
       <div class="grid" id="grid">
         {projects.map((p, i) => <ProjectCard project={p} eager={i < 3} />)}
       </div>
       <div class="empty" id="empty" hidden>
-        <p>No projects match both filters yet. <a class="link link--accent" href={href('/submit/')}>Submit one</a>.</p>
+        <p>No device matches both filters yet. <a class="link link--accent" href={href('/projects/')}>Clear the filters</a>.</p>
       </div>
     </div>
   </section>
@@ -69,7 +69,7 @@ const categories = Object.entries(categoryLabel) as [keyof typeof categoryLabel,
           card.hidden = !show;
           if (show) n++;
         }
-        results.textContent = n === 1 ? '1 project' : `${n} projects`;
+        results.textContent = n === 1 ? '1 device' : `${n} devices`;
         empty.hidden = n > 0;
         const q = new URLSearchParams();
         if (s !== 'all') q.set('status', s);

@@ -3,12 +3,12 @@ import Base from '../layouts/Base.astro';
 import { href } from '../lib/site';
 ---
 <Base title="Message sent" description="Your message reached Yantra Commons.">
-  <header class="page-head" style="min-height: 60svh">
+  <header class="page-head page-head--full">
     <div class="wrap" data-enter-simple>
-      <p class="eyebrow">Sent</p>
-      <h1 class="h1">Your message is in. We reply by email.</h1>
-      <p class="lead">Thanks for writing to Yantra Commons. While you wait, have a look at what has been built so far.</p>
-      <div class="btns"><a class="btn" href={href('/projects/')}>See the projects <span class="arrow" aria-hidden="true">→</span></a></div>
+      <p class="label label--accent">Sent</p>
+      <h1>Your message is in. We reply by email.</h1>
+      <p class="lead">Thanks for writing to Yantra Commons. While you wait, have a look at the devices.</p>
+      <div class="btns"><a class="btn" href={href('/projects/')}>See the devices <span class="arrow" aria-hidden="true">→</span></a></div>
     </div>
   </header>
 </Base>

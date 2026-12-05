@@ -4,32 +4,39 @@ import type { CollectionEntry } from 'astro:content';
 import StatusBadge from './StatusBadge.astro';
 import { href, categoryLabel, bomTotal, inr } from '../lib/site';
 
-interface Props { project: CollectionEntry<'projects'>; large?: boolean; eager?: boolean }
-const { project, large = false, eager = false } = Astro.props;
+interface Props { project: CollectionEntry<'projects'>; eager?: boolean }
+const { project, eager = false } = Astro.props;
 const p = project.data;
 const total = bomTotal(p.bom);
 ---
 <article class="card" data-status={p.status} data-category={p.category}>
   <div class="card__media">
-    <Image
-      src={p.cover}
-      alt={p.coverAlt}
-      widths={large ? [640, 960, 1280] : [480, 720, 960]}
-      sizes={large ? '(max-width: 1024px) 100vw, 640px' : '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 420px'}
-      loading={eager ? 'eager' : 'lazy'}
-    />
+    {p.cover ? (
+      <Image
+        src={p.cover}
+        alt={p.coverAlt ?? ''}
+        widths={[480, 720, 960]}
+        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 420px"
+        loading={eager ? 'eager' : 'lazy'}
+      />
+    ) : (
+      <div class="card__type" aria-hidden="true">
+        <strong>{p.title}</strong>
+        <ul>{p.tags.slice(0, 4).map((t) => <li>{t}</li>)}</ul>
+      </div>
+    )}
   </div>
   <div class="card__body">
-    <div class="card__meta">
+    <div class="badges">
       <StatusBadge status={p.status} />
-      <span class="badge badge--plain">{categoryLabel[p.category]}</span>
-      {p.forSale && <span class="badge badge--plain">Available to buy</span>}
+      <span class="badge">{categoryLabel[p.category]}</span>
+      {p.forSale && <span class="badge">Can be ordered</span>}
     </div>
     <h3 class="card__title"><a href={href(`/projects/${project.id}/`)}>{p.title}</a></h3>
     <p class="card__tagline">{p.tagline}</p>
     <div class="card__foot">
       <span>{total > 0 ? `Parts about ${inr(total)}` : 'Software'}</span>
-      <span>{p.buildable ? 'Buildable today' : 'Not yet buildable'}</span>
+      <span>{p.buildable ? 'Buildable from source' : 'Source coming'}</span>
     </div>
   </div>
 </article>

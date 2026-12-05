@@ -1,8 +1,8 @@
-# Adding a project
+# Adding a device
 
-A project is one markdown file plus its images. No code changes.
+A device is one markdown file plus its photographs. No code changes.
 
-1. Put the images in `src/assets/projects/<slug>/` (JPG, PNG, WebP or SVG). Astro resizes and converts them at build time, so full-size photos are fine.
+1. Put the photographs in `src/assets/projects/<slug>/` (JPG, PNG or WebP). Astro resizes and converts them at build time, so full-size photos are fine. Use real photographs only. Until one exists, leave `cover` and `coverAlt` out and the card shows the name in type.
 2. Copy the template below to `src/content/projects/<slug>.md` and fill it in.
 3. Run `npm run build`. If a field is missing or wrong, the build stops and names the field.
 4. Open a pull request. CI builds it; merge to `main` and it deploys.
@@ -19,9 +19,8 @@ category: input-device           # input-device | tooling | payments | actuator 
 maker:
   name: Full Name
   github: their-username         # username only
-  college: College name          # optional
-cover: ../../assets/projects/project-name/cover.jpg
-coverAlt: What the cover photo shows
+cover: ../../assets/projects/project-name/cover.jpg   # optional, a real photograph
+coverAlt: What the cover photo shows                  # required with cover
 gallery:                         # optional
   - src: ../../assets/projects/project-name/inside.jpg
     alt: What this photo shows

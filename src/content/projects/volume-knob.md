@@ -7,11 +7,11 @@ category: input-device
 maker:
   name: Venky
   github: Venkata-Sai-Vishwanath-robo
-cover: ../../assets/projects/volume-knob/side.jpg
-coverAlt: "The finished volume knob from the side: a black aluminium knob on a rotary encoder, stacked on a Digispark USB board"
+cover: ../../assets/projects/volume-knob/cover.jpg
+coverAlt: "The finished volume knob: a black aluminium knob on a rotary encoder, soldered onto a Digispark USB board"
 gallery:
-  - src: ../../assets/projects/volume-knob/cover.jpg
-    alt: Close-up of the knob and the encoder pins soldered to the Digispark board
+  - src: ../../assets/projects/volume-knob/side.jpg
+    alt: The knob, the encoder and the Digispark board stacked together, seen from the side
   - src: ../../assets/projects/volume-knob/parts.jpg
     alt: The parts laid out before assembly
   - src: ../../assets/projects/volume-knob/wiring.jpg
@@ -34,7 +34,7 @@ tags: [attiny85, usb-hid, digispark, encoder]
 
 ## The problem
 
-Desk volume knobs cost thousands of rupees and often need a companion app. The parts to make one cost under ₹400.
+Commercial desk volume knobs cost many times their parts and often need a companion app. The parts for this one come to under ₹400.
 
 ## How it works
 

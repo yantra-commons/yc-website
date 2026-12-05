@@ -40,7 +40,7 @@ const thanks = new URL(href('/thanks/'), Astro.site).toString();
       <div class="field">
         <label for={`${kind}-email`}>Email</label>
         <input id={`${kind}-email`} name="email" type="email" autocomplete="email" required />
-        <p class="err">Write an email address we can reply to, like name@gmail.com.</p>
+        <p class="err">Write an email address we can reply to, like name@company.com.</p>
       </div>
     </div>
 
@@ -48,7 +48,7 @@ const thanks = new URL(href('/thanks/'), Astro.site).toString();
       <>
         <div class="form__row">
           <div class="field">
-            <label for="buy-project">Project</label>
+            <label for="buy-project">Device</label>
             <select id="buy-project" name="project" required>
               {projects.map((p) => <option value={p.title} data-id={p.id} selected={p.id === selected}>{p.title}</option>)}
             </select>
@@ -60,8 +60,8 @@ const thanks = new URL(href('/thanks/'), Astro.site).toString();
           </div>
         </div>
         <div class="field">
-          <label for="buy-city">City</label>
-          <input id="buy-city" name="city" autocomplete="address-level2" />
+          <label for="buy-country">Country and city</label>
+          <input id="buy-country" name="location" autocomplete="country-name" />
           <p class="hint">So we can work out shipping. Optional.</p>
         </div>
       </>
@@ -70,17 +70,16 @@ const thanks = new URL(href('/thanks/'), Astro.site).toString();
     {kind === 'support' && (
       <div class="form__row">
         <div class="field">
-          <label for="support-org">Company or college</label>
+          <label for="support-org">Company</label>
           <input id="support-org" name="organisation" autocomplete="organization" />
           <p class="hint">Optional.</p>
         </div>
         <div class="field">
           <label for="support-type">How you want to help</label>
           <select id="support-type" name="support_type" required>
-            <option>Sponsor a round of components</option>
-            <option>Donate</option>
-            <option>PCB fabrication or manufacturing</option>
-            <option>Review builds as a mentor</option>
+            <option>Fund a device</option>
+            <option>Fabrication or manufacturing</option>
+            <option>Tools or services</option>
             <option>Something else</option>
           </select>
         </div>

@@ -1,0 +1,20 @@
+---
+import { sponsors, href } from '../lib/site';
+interface Props { roles?: boolean }
+const { roles = false } = Astro.props;
+---
+<ul class="sponsors">
+  {sponsors.map((s) => (
+    <li class="sponsor">
+      <a class:list={['sponsor__logo', { 'sponsor__logo--round': s.shape === 'round' }]} href={s.url} rel="noopener">
+        {s.logo ? <img src={href(s.logo)} alt={s.name} loading="lazy" /> : <span>{s.name}</span>}
+      </a>
+      {roles && (
+        <div>
+          <p class="sponsor__name">{s.name}</p>
+          <p>{s.role}</p>
+        </div>
+      )}
+    </li>
+  ))}
+</ul>

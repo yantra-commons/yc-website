@@ -8,36 +8,35 @@ const forSale = (await getCollection('projects'))
   .filter((p) => p.data.forSale)
   .sort((a, b) => +b.data.publishedDate - +a.data.publishedDate);
 ---
-<Base title="Buy a build" description="Ask to buy an assembled Yantra Commons project. Sales fund components for the next round of student projects.">
+<Base title="Order a unit" description="Order a finished, tested Yantra Commons device. Every unit sold pays for the parts of the next one.">
   <header class="page-head">
     <div class="wrap" data-enter-simple>
-      <p class="eyebrow">Buy</p>
-      <h1 class="h1">Buy an assembled, tested build</h1>
-      <p class="lead">Every project here is open, so you can build it yourself. If you would rather have one made, ask below. The money pays for the next round of student projects.</p>
+      <p class="label label--accent">Order</p>
+      <h1>Order a finished, tested unit</h1>
+      <p class="lead">Every device here is open, so you can build it yourself. If you would rather have one made, ask below. Each unit sold pays for the parts of the next device.</p>
     </div>
   </header>
 
-  <section class="section" style="padding-top: 0" aria-label="Projects available to buy">
+  <section class="section section--flush" aria-label="Devices you can order">
     <div class="wrap">
       <div class="grid">
-        {forSale.map((p) => <ProjectCard project={p} />)}
+        {forSale.map((p, i) => <ProjectCard project={p} eager={i < 3} />)}
       </div>
     </div>
   </section>
 
-  <section class="section section--surface" aria-labelledby="enquire-title" id="enquire">
+  <section class="section section--surface section--screen" aria-labelledby="enquire-title" id="enquire">
     <div class="wrap cols">
       <div class="cols__a">
-        <p class="eyebrow">Enquiry</p>
         <h2 id="enquire-title">Ask for a price and a date</h2>
-        <p class="lead">There is no checkout. Tell us what you need and we reply by email with a price, shipping and when it can be ready.</p>
-        <p class="muted">Bulk orders for labs, makerspaces and classrooms are welcome.</p>
+        <p class="lead">There is no checkout. Tell us what you need and we reply by email with a price, shipping to your country and when it can be ready.</p>
+        <p class="muted">Orders for labs, makerspaces and classrooms are welcome.</p>
       </div>
       <div class="cols__b">
         <ContactForm
           kind="buy"
-          subject="Buy enquiry"
-          submitLabel="Send the enquiry"
+          subject="Order enquiry"
+          submitLabel="Send the order"
           projects={forSale.map((p) => ({ id: p.id, title: p.data.title }))}
         />
       </div>

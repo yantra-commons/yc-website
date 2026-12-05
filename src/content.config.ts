@@ -24,8 +24,9 @@ const projects = defineCollection({
           github: z.string().regex(/^[A-Za-z0-9-]+$/, 'GitHub username only, no URL'),
           college: z.string().optional(),
         }),
-        cover: image(),
-        coverAlt: z.string().min(1),
+        /** A real photograph. Leave both out until one exists; the card then shows the name in type. */
+        cover: image().optional(),
+        coverAlt: z.string().min(1).optional(),
         gallery: z
           .array(z.object({ src: image(), alt: z.string().min(1) }))
           .default([]),
@@ -58,6 +59,10 @@ const projects = defineCollection({
       .refine((p) => !p.priceINR || p.forSale, {
         message: 'priceINR only makes sense when forSale is true',
         path: ['priceINR'],
+      })
+      .refine((p) => !p.cover || p.coverAlt, {
+        message: 'Describe the cover photograph in coverAlt',
+        path: ['coverAlt'],
       }),
 });
 
